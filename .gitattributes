@@ -1,0 +1,6 @@
+* text=auto
+*.woff2 binary
+*.jpg binary
+*.png binary
+*.flac binary
+*.csv text eol=lf

@@ -1,0 +1,50 @@
+#version 300 es
+precision highp float;
+precision highp int;
+uniform vec3 eye,axis;
+uniform vec2 viewport;
+uniform sampler2D aggregate,patina,reflection;
+in vec3 P,albedo;
+in vec2 st;
+flat in int kind;
+out vec4 color;
+const vec3 sun=vec3(-.46,-.866,.216);
+void main(){
+  vec3 V=eye-P;
+  float d=length(V);V/=d;
+  float fres=pow(1.-clamp(V.z,0.,1.),3.);
+  vec3 stone=texture(aggregate,st/vec2(14.4,18.)).rgb;
+  vec3 macro=texture(aggregate,st/vec2(45.,54.)+vec2(.337,.19)).rgb;
+  vec3 wear=texture(patina,st/vec2(18.,90.)+vec2(.5,0.)).rgb;
+  float grain=stone.r-.468, film=wear.g-.53;
+  float wet=smoothstep(.16,.86,wear.r);
+  float visible=1.-smoothstep(10.,140.,d);
+  float chips=(grain*.67+(macro.g-.51)*.36+film*.37);
+  float paint=float(kind>2);
+  vec3 base=albedo*(1.+chips*(1.-.63*paint))*vec3(.80,.90,1.04);
+  float t=abs(st.x);
+  float flank=smoothstep(2.7,10.8,t);
+  base*=1.-.27*flank;
+  float rough=mix(.436,.134,wet)+.12*(stone.b-.5);
+  vec2 uv=gl_FragCoord.xy/viewport;
+  float mip=clamp(log2(max(1.,rough*viewport.y*.031)),.28,5.);
+  vec2 distort=vec2(.42*grain+.51*(macro.r-.46),grain*.66+(stone.g-.47)+(macro.g-.55)*2.);
+  distort*=.012*(.86-.55*wet)*visible;
+  vec3 image=textureLod(reflection,uv+distort,mip).rgb;
+  vec3 reflected=textureLod(reflection,uv+distort*.59,mip+.9).rgb;
+  vec3 light=mix(image,reflected,.32);
+  float sheen=clamp((.11+.23*wet+.25*fres+.035*wear.b)*(1.-paint*.56),.05,.69);
+  vec3 c=mix(base,light,sheen);
+  c+=light*(.035+.08*wet)*max(0.,light.r+light.g+light.b-1.5);
+  float glint=max(0.,dot(reflect(-V,vec3(0.,0.,1.)),sun));
+  c+=vec3(1.,.64,.34)*pow(glint,69.)*(.10+.41*wet)*(.82+chips*.57);
+  float edge=1.-smoothstep(.02,.56,abs(t-8.12));
+  c*=1.-.14*edge;
+  c*=1.-.15*(1.-smoothstep(.46,.65,wear.g))*(1.-paint);
+  float haze=pow(max(0.,dot(-V,sun)),6.);
+  c=mix(c,vec3(.403,.546,.653)+vec3(.55,.31,.116)*haze,
+      .75*(1.-exp(-max(0.,d-29.)*.0041)));
+  vec2 xy=uv*2.-1.;
+  float vign=1.-.092*dot(xy,xy);
+  color=vec4(c*vign,1.);
+}

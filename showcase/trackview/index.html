@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f12">
+<meta name="color-scheme" content="dark">
+<title>自由机位 · AI 大奖赛</title>
+<style>@@CSS@@</style>
+</head>
+<body data-state="loading">
+<main id="pit">
+<header>
+<nav id="lenses" aria-label="选择视角">
+<button data-cam="1"><i>1</i>追尾</button>
+<button data-cam="2"><i>2</i>侧跟</button>
+<button data-cam="3"><i>3</i>车载</button>
+<button data-cam="4"><i>4</i>低空</button>
+<button data-cam="5"><i>5</i>看台</button>
+<button data-cam="6"><i>6</i>俯视</button>
+</nav>
+<div id="tools">
+<button id="reset" title="恢复预设镜位（R）" aria-label="重置镜头"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.6 10a8.4 8.4 0 1 1 1 6"/></svg><span>复位</span></button>
+<button id="osd" aria-pressed="true" title="显示或隐藏仪表（H）" aria-label="仪表"><svg viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0ZM12 15l5-6"/></svg><span>仪表</span></button>
+<button id="snap" title="保存 4K 照片（P）" aria-label="拍摄 4K 照片"><svg viewBox="0 0 24 24"><path d="M2.5 7h4l2.6-3h5.8l2.6 3h4v13h-19Z"/><circle cx="12" cy="13" r="4"/></svg><span>拍照</span></button>
+<button id="full" aria-label="全屏" title="全屏（F）"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button>
+</div>
+</header>
+<figure id="stage">
+<canvas id="race" aria-label="三维比赛现场。拖动环绕，滚轮缩放，双击复位。" tabindex="0"></canvas>
+<div id="telemetry">
+<div id="nameplate"><b id="no">63</b><div><strong id="model">GPT-6.3 Astra</strong><div class="metric"><b id="place">P13</b><em id="speed">0</em><small>km/h</small></div></div></div>
+<div id="signals" role="img"><span></span><span></span><span></span><span></span><span></span></div>
+<svg id="map" aria-label="赛道位置" role="img"></svg>
+</div>
+<div id="loader"><span id="title">正在载入赛道</span><div><b id="percent"></b></div></div>
+<output id="toast" hidden aria-live="polite"></output>
+</figure>
+<section id="bar">
+<time id="watch">00:00.00</time>
+<div id="scrub"><div id="range"></div><div id="markers"></div><input type="range" id="timeline" min="1" max="2880" value="1" step="1" aria-label="比赛时间"></div>
+<time id="duration">00:48.00</time>
+</section>
+<section id="controls">
+<div id="motor">
+<button id="play" aria-label="播放" title="播放或暂停（空格）"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke-width="0" d="M5 4.8Q5 2.8 7 4L20 11Q21.5 12 20 13L7 20Q5 21.2 5 19.2Z"/></svg><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4.5"/></svg></button>
+<button id="prev" aria-label="上一帧" title="上一帧（←）"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></svg></button>
+<button id="next" aria-label="下一帧" title="下一帧（→）"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></svg></button>
+</div>
+<nav id="chapters" aria-label="关键瞬间">
+<button data-frame="1">发车格</button>
+<button data-frame="121">熄灯</button>
+<button data-frame="0" id="pair">争冠并排</button>
+<button data-frame="2821">冲线</button>
+</nav>
+<div id="adjust">
+<div id="rates" role="group" aria-label="播放速度">
+<button data-rate=".25">0.25×</button><button data-rate=".5">0.5×</button><button data-rate="1" aria-pressed="true">1×</button>
+</div>
+<button id="loop" aria-label="循环播放" title="循环（L）" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M16 2l4 4-4 4M20 6H8a5 5 0 0 0-5 5m5 11-4-4 4-4M4 18h12a5 5 0 0 0 5-5"/></svg></button>
+<button id="mute" aria-pressed="false" title="静音（M）" aria-label="静音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></svg></button>
+</div>
+</section>
+<nav id="cars" aria-label="选择跟随赛车"></nav>
+<footer><span><b>拖动</b> 环绕　<b>滚轮</b> 缩放　<b>双击</b> 复位</span><span id="source">全程实时 3D　·　模拟遥测　·　<span id="serial">F0001</span></span><span id="keys"><i>A</i><i>D</i> 跟车　<i>←</i><i>→</i> 逐帧　<i>空格</i> 播放</span></footer>
+</main>
+<audio id="score" preload="auto" src="@@MUSIC@@"></audio>
+@@PAYLOAD@@
+<script>const raceData=@@RACE@@,programs=@@PROGRAMS@@;
+@@APP@@
+</script>
+</body>
+</html>

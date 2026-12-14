@@ -1,0 +1,61 @@
+#edit{color:var(--mint);box-shadow:inset 0 0 0 1px #30685b}
+#edit[aria-pressed=true],.cutTools #saveMovie,#download{background:var(--mint);color:#061c17}
+#edit[aria-pressed=true] kbd{color:#061c17;border-color:#08715d}
+.cutting .points,.cutting footer,.cutting .mobile,.cutting .rail :is(mark,.base,.line){display:none}
+.cutting .rail .dot{background:#fff;box-shadow:0 0 0 2px #0007}
+.cutting [data-view="1"]{--ink:#5bffd2}
+.cutting [data-view="2"]{--ink:#75beff}
+.cutting [data-view="3"]{--ink:#ff995b}
+.cutting [data-view="4"]{--ink:#d4b0ff}
+.cutting .views button[data-live]{color:var(--ink)}
+.cutting .views button[data-live]::after{background:var(--ink)}
+#clips{display:flex;align-items:center;width:100%;height:11px;border-radius:2px;overflow:hidden;pointer-events:none}
+#clips i{flex:var(--frames) 1 0;background:var(--ink);height:100%;box-shadow:inset 1px 0 var(--bg);opacity:.58}
+#clips i.current{opacity:1}
+#footage,.catalog,.cutTools,#transfer .actions,#download{display:flex;align-items:center}
+#footage{margin-top:11px;border-top:1px solid var(--line);justify-content:space-between;gap:10px;min-height:45px;font-size:12px;color:#aebfc1}
+#footage button{padding:4px 8px;min-height:30px;color:#b7c8ca;font-size:12px}
+#footage button:hover{color:var(--mint)}
+.cutTools{gap:6px}
+.cutTools button,#transfer button,#download{font-size:13px;height:35px;gap:5px;background:#152225;border-radius:4px;padding-inline:14px;justify-content:center}
+.cutTools button svg{width:16px;height:16px;color:var(--mint)}
+.cutTools button:not(:disabled):hover,#transfer button:hover{background:#22443e}
+.cutTools #saveMovie:hover,#download:hover{background:#aeffe8}
+#transfer{background:var(--bg);color:var(--paper);border:1px solid #324246;border-radius:8px;width:min(420px,94vw);padding:clamp(16px,3vw,28px);box-shadow:0 16px 70px #0009}
+#transfer::backdrop{background:rgba(1,8,10,.8)}
+#transfer .ribbon{color:var(--mid);font:italic 800 16px/1 Pit,var(--text);letter-spacing:.4px}
+#transfer .ribbon em{color:var(--mint)}
+#transfer h2{font-weight:650;font-size:22px;margin:12px 0 8px}
+#transfer p{font:14px/1.7 var(--text);color:#c2d3d5}
+#transfer .actions{margin-top:19px;gap:9px;flex-wrap:wrap}
+#transfer #dismiss{margin-right:auto}
+#transfer #bar{display:block;width:100%;height:5px;background:var(--line);border:0;accent-color:var(--mint);margin:18px 0 4px}
+#transfer #bar::-webkit-progress-bar{background:var(--line)}
+#transfer #bar::-webkit-progress-value{background:var(--mint)}
+#download{color:#061c17;background:var(--mint);text-decoration:none;font-weight:650}
+@media(max-width:1150px){.edits .views button,.edits .views button:first-child{padding-inline:10px;gap:7px}.cutTools button{padding-inline:10px}}
+@media(max-width:1010px){.edits .views button,.edits .views button:first-child{padding-inline:7px;gap:5px}.cutTools button{padding-inline:8px}.cutTools{gap:4px}}
+@media(max-width:950px){.edits .views button kbd{display:none}.edits .views button,.edits .views button:first-child{padding-inline:10px}.cutTools button{padding-inline:6px}#cueHelp>span{display:none}}
+@media(max-width:850px){#undo span{display:none}#undo{width:34px}.cutTools{gap:3px}.cutTools button{font-size:12px}}
+@media(max-width:780px){.cutTools{order:1;flex:100%;gap:6px}.cutTools button{height:41px;flex:1}#footage{align-items:start;flex-wrap:wrap;padding-top:11px;line-height:1.75;gap:5px}#footage button{padding-inline:6px}#footage .catalog{margin-left:-6px}.edits .views button,.edits .views button:first-child{padding-inline:7px}}
+@media(max-width:603px){.edits #serial{display:none}.edits .views button,.edits .views button:first-child{padding-inline:6px}}
+@media(max-width:482px){.edits .speed{display:none}.edits .info{font-size:10px}.edits .views{width:100%;justify-content:space-between}.edits .row{gap:0}}
+@media(max-width:421px){.edits .views button,.edits .views button:first-child{padding-inline:4px}.cutTools button{padding:0 5px}}
+@media(max-width:357px){.edits .views button,.edits .views button:first-child{padding-inline:3px;font-size:12px}.cutTools button{padding:0 4px;font-size:12px}}
+@media(min-width:781px){#suite:is(:fullscreen,.cinema) #footage{display:none}}
+@media(max-height:580px) and (orientation:landscape){
+  .edits .views button,.edits .views button:first-child{padding-inline:6px}
+  #footage,.cutting .speeds{display:none}.cutTools{order:0;flex:none;gap:3px}.cutTools button{height:29px;font-size:12px;padding:0 5px}
+  #undo span{display:none}.cutTools #undo{width:28px;flex:0 0 28px}
+  .cutting .transport{gap:3px}.cutting .transport .cluster{gap:1px}.cutting .transport .tool{width:28px}.cutting #play{width:34px}
+}
+@media(max-height:580px) and (orientation:landscape) and (max-width:690px){.edits .info{display:none}.edits .views{width:100%;justify-content:space-between}.edits .row{gap:0}.edits .views button,.edits .views button:first-child{padding-inline:4px}}
+@media(max-height:580px) and (orientation:landscape) and (max-width:515px){.cutting #loop,.cutting #full,.cutting #useEDL{display:none}}
+.cutsNav{display:flex;align-items:center;color:var(--mint)}
+#whichCut{font:600 12px/1 var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:center;min-width:53px}
+#footage .cutsNav svg{width:14px;height:14px}
+#footage .cutsNav button:not(#liftClip){width:30px;height:30px}
+@media(min-width:781px) and (max-width:1110px){#cueHelp>span{display:none}}
+@media(max-width:780px){#footage{align-items:center}#cueHelp{width:100%;color:var(--mid)}#footage .catalog{margin-inline:0}}
+@media(max-width:427px){#footage button{font-size:11px;padding-inline:4px}.cutsNav{flex:100%}#footage .cutsNav #liftClip{margin-left:auto}#footage .catalog{width:100%;justify-content:space-between}#footage #cueHelp{order:2;padding-inline:4px}}
+@media(max-width:482px){.edits .timebar .total{display:none}.edits .timebar .info,.edits .timebar .speed{display:flex;align-items:center}.edits .timebar .speed{font-size:10px;justify-content:flex-end;width:67px}.edits .timebar .speed strong{font-size:20px}.edits .timebar .speed i,.edits .timebar .speed svg{display:none}}

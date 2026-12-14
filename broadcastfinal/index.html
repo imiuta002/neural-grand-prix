@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=3840,height=1728">
+<title>NEURAL GRAND PRIX • HIGH SPEED UNIT</title>
+<script src="gsap.min.js"></script>
+<style>
+@font-face{font-family:Race;src:url(fonts/race.woff2);font-style:italic;font-weight:800}
+@font-face{font-family:Body;src:url(fonts/body.woff2);font-weight:700}
+@font-face{font-family:Lap;src:url(fonts/num.woff2);font-weight:600}
+@font-face{font-family:Hans;src:url(fonts/cn.woff2);font-weight:750}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:3840px;height:1728px;background:transparent;overflow:hidden}
+#root{width:100%;height:100%;position:relative;overflow:hidden;--mint:#59FFD7;--carbon:#071316;color:#fff;font:700 48px/1 Body,Hans,sans-serif}
+.clip{position:absolute}
+#signature,#warm,#tower{top:80px;left:104px}
+#signature{filter:drop-shadow(0 3px 13px #030f19bb);isolation:isolate}
+#signature>div{display:flex;align-items:center;gap:28px}
+#signature strong{font:750 78px/1.12 Hans;letter-spacing:-2px;transform:skew(-9deg)}
+#signature em{font:italic 800 40px/.86 Race;letter-spacing:1px;color:var(--mint)}
+#signature p{margin-top:18px;font:750 32px/1.4 Hans;letter-spacing:6px}
+#signature .hair{height:68px;width:4px;background:#fff;transform:skew(-12deg)}
+#signature:before,#win:before{content:"";position:absolute;inset:-110px -340px -120px -116px;background:radial-gradient(ellipse at left 35%,#040c15aa 20%,#02071100 70%);z-index:0}
+#signature>*,#win>*{position:relative;z-index:1}
+#warm{top:78px;filter:drop-shadow(0 2px 4px #07111a66)}
+#warm #grid{display:flex;align-items:center;gap:25px;width:410px;height:100px;background:#071316ed;clip-path:polygon(0 0,100% 0,95.5% 100%,0 100%)}
+#grid i{background:var(--mint);color:var(--carbon);padding:7px 33px 10px 22px;display:block;font:italic 800 76px/1.15 Race;clip-path:polygon(0 0,100% 0,89% 100%,0 100%)}
+#grid b{font:750 46px/1 Hans}
+#tower{width:670px;filter:drop-shadow(0 3px 12px #0610184d)}
+#legend{background:rgba(6,17,23,.89);color:#e0e7ec;font:750 30px/1 Hans;letter-spacing:1px;height:58px;display:flex;align-items:center;padding:0 24px;justify-content:space-between}
+#legend small{font:600 27px/1 Lap;color:#c2d2da}
+#hero{display:flex;align-items:center;gap:16px;background:#071316f2;height:94px;margin-top:3px}
+#place{width:156px;overflow:hidden;height:94px;background:var(--mint);color:#06181a;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.slot{height:94px;font:italic 800 76px/90px Race;text-align:center;padding-right:15px;font-variant-numeric:tabular-nums}
+#no{font:italic 800 46px/1 Race;color:var(--mint)}
+#hero strong{font:700 52px/1 Body;letter-spacing:-.9px}
+#hero .rating{color:var(--mint);font-size:43px}
+.rating{margin-left:auto;padding-right:23px;font:600 37px/1 Lap,Hans;font-variant-numeric:tabular-nums}
+#deck{height:76px;overflow:hidden;margin-top:3px;background:#071316e8}
+.entry{display:flex;align-items:center;gap:20px;height:76px;white-space:nowrap}
+.oppo{display:inline-block;text-align:center;width:114px;font:750 32px/1 Hans;color:#d0d9dc}
+.swatch{height:38px;width:12px;transform:skew(-10deg);border:1px solid #f7fcff55}
+.entry b{font:700 39px/1 Body,Hans;letter-spacing:-.44px}
+.top{background:var(--mint);color:var(--carbon);padding:0 26px}
+.top b{font-size:38px}
+.top i{margin-left:auto;font:italic 800 43px/1 Race}
+.stripe{display:inline-block;width:98px;height:38px;background:repeating-linear-gradient(111deg,currentColor 0 9px,transparent 10px 17px)}
+#win{bottom:318px;left:165px;width:1320px;color:white;isolation:isolate;filter:drop-shadow(0px 6px 16px #02080999)}
+#win:before{inset:-650px -500px -590px -180px;background:radial-gradient(ellipse at left,#01080ee8 0%,#06101cc7 32%,transparent 73%)}
+#cheq{width:285px;height:74px;background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 50%/74px 74px;transform:skew(-13deg);margin:0 0 21px 31px}
+#win #big{font:italic 800 481px/.89 Race;letter-spacing:-15px;color:var(--mint)}
+#win #champ{font:italic 800 148px/1.11 Race;letter-spacing:-2px;margin:11px 0 22px}
+#win #sub{display:flex;gap:26px;align-items:center;font:750 51px/1.32 Hans;letter-spacing:3px}
+#sub i{color:var(--mint);font:italic 800 59px/1 Race}
+#end{inset:0;background:#010304}
+
+.profile{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+.profile .veil{position:absolute;inset:0;background:linear-gradient(90deg,#030b14ee 0%,#030b14ce 19%,#041220ac 30%,#05142342 51%,#06152524 100%),linear-gradient(0deg,#0408105c,transparent 22%,#01101e59 57%,#0109135e 85%,#01091377)}
+.profile.right .veil{transform:scaleX(-1)}
+#car11 .veil:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 57% 47% at 50% 43%,#020a15ab,transparent)}
+.film-no{position:absolute;top:0;left:36%;width:58%;height:87%;display:flex;align-items:center;justify-content:center;isolation:isolate;mask-image:linear-gradient(180deg,#fff 8%,#ffffffe3 39%,#ffffff66 65%,transparent 90%)}
+.right .film-no{left:6%}
+.film-no strong{font:italic 800 1620px/.85 Race;letter-spacing:-52px;display:block;position:relative;padding:0 190px 72px 95px;
+color:transparent;background:linear-gradient(165deg,var(--tint) 2%,var(--paint) 48%,var(--paint) 90%);background-clip:text;-webkit-text-stroke:6px var(--tint);opacity:.72;filter:drop-shadow(24px 10px 0 #0005)}
+.ink{position:absolute;left:4.45%;width:29.2%;height:78%;top:11%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;filter:drop-shadow(1px 6px 10px #01090f9c)}
+.profile.right .ink{left:auto;right:3.8%;align-items:flex-end;text-align:right}
+.marque{display:flex;align-items:center;gap:23px;color:white;white-space:nowrap}
+.marque b{font:700 65px/1 Body;letter-spacing:.2px}
+.marque .when{display:inline-flex;align-items:center;gap:12px;color:#f5faff;font:600 52px/1 Lap;margin-left:9px;padding-left:30px;border-left:4px solid #b7c3c6a0}
+.when small{font:750 44px/1 Hans}
+.metalline{height:51px;width:90px;display:block;transform:skewX(-16deg);background:linear-gradient(90deg,var(--tint) 0 25%,transparent 25% 34%,var(--tint) 34% 59%, transparent 59% 68%,var(--paint) 68% 100%)}
+.model{font:italic 800 var(--size)/.91 Race;letter-spacing:-.018em;color:white;white-space:nowrap;padding:.035em .12em .075em .04em;margin:26px -.08em 0 -.035em}
+.series{font:italic 800 118px/.98 Race;letter-spacing:.049em;white-space:nowrap;color:var(--tint);margin:2px 0 0 7px}
+.lineart{height:9px;width:100%;background:linear-gradient(90deg,var(--paint) 0 20%,var(--tint) 20% 25%,#ffffff65 25% 40%,transparent 100%);transform-origin:left center;margin:48px 0 43px 0}
+.right .lineart{background:linear-gradient(-90deg,var(--paint) 0 20%,var(--tint) 20% 25%,#ffffff65 25% 40%,transparent 100%);transform-origin:right center}
+.statement{color:white;font:750 80px/1.43 Hans;letter-spacing:2.1px;white-space:nowrap;margin-left:6px}
+#signature em{font-size:43px}
+</style></head>
+<body><div id="root" data-composition-id="neural" data-start="0" data-duration="128.79166666666666" data-width="3840" data-height="1728">
+<section class="clip" id="signature" data-start="0" data-duration="3.916667" data-track-index="1">
+<div><strong>AI 大奖赛</strong><span class="hair"></span><em>NEURAL<br>GRAND PRIX</em></div>
+<p>无人驾驶　虚构赛事</p></section>
+<section class="clip" id="warm" data-start="13.541666666666666" data-duration="2.5" data-track-index="1">
+<div id="grid"><i>P13</i><b>末位起跑</b></div></section>
+<section class="clip" id="tower" data-start="17.541666666666668" data-duration="105.25" data-track-index="1">
+<div id="legend"><span>即时名次</span><small>2026.12.12</small><span>片中综合分</span></div>
+<div id="hero"><div id="place"><div id="positions" data-layout-allow-overflow="true" data-layout-allow-occlusion="true"><div class="slot">P13</div><div class="slot">P12</div><div class="slot">P11</div><div class="slot">P10</div><div class="slot">P9</div><div class="slot">P8</div><div class="slot">P7</div><div class="slot">P6</div><div class="slot">P5</div><div class="slot">P4</div><div class="slot">P3</div><div class="slot">P2</div><div class="slot">P1</div></div></div><i id="no">63</i><strong>GPT-6.3</strong><span class="rating">66.0</span></div>
+<div id="deck"><div id="lineup" data-layout-allow-overflow="true" data-layout-allow-occlusion="true"><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#004836"></span><b>GPT-3</b><span class="rating">经典组</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#df1c17"></span><b>GPT-4</b><span class="rating">经典组</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#111e40"></span><b>GPT-5</b><span class="rating">经典组</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#1357ff"></span><b>DeepSeek V4.1 Flash</b><span class="rating">32.4</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#353940"></span><b>Grok 4.7</b><span class="rating">35.4</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#b6f033"></span><b>GLM-5.4</b><span class="rating">41.7</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#7935e7"></span><b>Qwen4 Max</b><span class="rating">42.8</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#0166be"></span><b>Muse Wonder</b><span class="rating">43.7</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#a9c8ef"></span><b>Kimi K3.1 Pro</b><span class="rating">46.6</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#ec164c"></span><b>MiniMax M4</b><span class="rating">46.7</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#2044e8"></span><b>Gemini 4 Neon</b><span class="rating">61.5</span></div><div class="entry"><span class="oppo">前车</span><span class="swatch" style="background:#ff6525"></span><b>Claude Fable 5.2</b><span class="rating">64.8</span></div><div class="entry top"><span class="stripe"></span><b>领跑全场</b><i>LEADER</i></div></div></div>
+</section>
+<section class="clip" id="win" data-start="126.79166666666667" data-duration="2" data-track-index="1">
+<div id="cheq"></div><div id="big">P1</div><div id="champ">GPT-6.3 ASTRA</div><div id="sub">末位发车<i>/</i>超越 12 辆</div>
+</section>
+<section class="clip profile left" id="car11" style="--tint:#ffe2a1;--paint:#dfb979;--size:417px" data-start="20.291666666666668" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>3</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>OpenAI</b><span class="when">2020.05<small>发布</small></span></div>
+  <div class="model">GPT-3</div>
+  <div class="lineart"></div>
+  <p class="statement">给它几个示例<br>就能翻译、答题或续写</p>
+ </div>
+</section>
+<section class="clip profile right" id="car10" style="--tint:#ff7962;--paint:#ff391d;--size:416px" data-start="25.291666666666668" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>04</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>OpenAI</b><span class="when">2023.03<small>发布</small></span></div>
+  <div class="model">GPT-4</div>
+  <div class="lineart"></div>
+  <p class="statement">能同时读图和文字<br>看懂图表，再回答问题</p>
+ </div>
+</section>
+<section class="clip profile left" id="car9" style="--tint:#ffe18b;--paint:#ffb31e;--size:411px" data-start="30.458333333333332" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>05</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>OpenAI</b><span class="when">2025.08<small>发布</small></span></div>
+  <div class="model">GPT-5</div>
+  <div class="lineart"></div>
+  <p class="statement">简单问题直接回答<br>遇到难题再深入推理</p>
+ </div>
+</section>
+<section class="clip profile right" id="car12" style="--tint:#5effd5;--paint:#08efb4;--size:325px" data-start="35.291666666666664" data-duration="4.041666666666667" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>63</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>OpenAI</b><span class="when">2026.12<small>发布</small></span></div>
+  <div class="model">GPT-6.3</div><div class="series">ASTRA</div>
+  <div class="lineart"></div>
+  <p class="statement">结合声音和画面<br>从单机位视频还原三维轨迹</p>
+ </div>
+</section>
+<section class="clip profile right" id="car8" style="--tint:#86bcff;--paint:#307fff;--size:277px" data-start="41.583333333333336" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>41</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>DeepSeek</b><span class="when">2026.10<small>发布</small></span></div>
+  <div class="model">DEEPSEEK</div><div class="series">V4.1 FLASH 1017</div>
+  <div class="lineart"></div>
+  <p class="statement">能搭建三维场景<br>也能写出网页赛车游戏</p>
+ </div>
+</section>
+<section class="clip profile left" id="car7" style="--tint:#f5f7ff;--paint:#c2d2ed;--size:310px" data-start="49.833333333333336" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>47</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>xAI</b><span class="when">2026.09<small>发布</small></span></div>
+  <div class="model">GROK 4.7</div>
+  <div class="lineart"></div>
+  <p class="statement">长时间编写代码<br>交付前逐步核对结果</p>
+ </div>
+</section>
+<section class="clip profile right" id="car6" style="--tint:#d3ff64;--paint:#a8e218;--size:351px" data-start="58.291666666666664" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>54</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>Z.ai</b><span class="when">2026.11<small>发布</small></span></div>
+  <div class="model">GLM-5.4</div>
+  <div class="lineart"></div>
+  <p class="statement">让同一组网络层<br>反复推理，处理复杂任务</p>
+ </div>
+</section>
+<section class="clip profile right" id="car5" style="--tint:#dabaff;--paint:#a571ff;--size:352px" data-start="65.79166666666667" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>40</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>Alibaba</b><span class="when">2026.11<small>发布</small></span></div>
+  <div class="model">QWEN4</div><div class="series">MAX</div>
+  <div class="lineart"></div>
+  <p class="statement">结合图文理解需求<br>分步调用工具完成任务</p>
+ </div>
+</section>
+<section class="clip profile left" id="car4" style="--tint:#7deaff;--paint:#00c9ee;--size:411px" data-start="72.29166666666667" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>09</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>Meta</b><span class="when">2026.10<small>发布</small></span></div>
+  <div class="model">MUSE</div><div class="series">WONDER</div>
+  <div class="lineart"></div>
+  <p class="statement">能读懂租约和保单<br>找出关键条款和待办事项</p>
+ </div>
+</section>
+<section class="clip profile right" id="car3" style="--tint:#bbdfff;--paint:#579aff;--size:441px" data-start="78.79166666666667" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>31</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>Moonshot AI</b><span class="when">2026.10<small>发布</small></span></div>
+  <div class="model">KIMI</div><div class="series">K3.1 PRO</div>
+  <div class="lineart"></div>
+  <p class="statement">一次容纳百万词元<br>跨多份文档查找线索</p>
+ </div>
+</section>
+<section class="clip profile left" id="car2" style="--tint:#ff90a7;--paint:#f22963;--size:301px" data-start="88.54166666666667" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>14</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>MiniMax</b><span class="when">2026.12<small>发布</small></span></div>
+  <div class="model">MINIMAX</div><div class="series">M4</div>
+  <div class="lineart"></div>
+  <p class="statement">能看图写代码<br>反复修改和测试程序</p>
+ </div>
+</section>
+<section class="clip profile left" id="car1" style="--tint:#8efbff;--paint:#32b9ff;--size:345px" data-start="99.79166666666667" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>24</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>Google</b><span class="when">2026.11<small>发布</small></span></div>
+  <div class="model">GEMINI</div><div class="series">4 NEON</div>
+  <div class="lineart"></div>
+  <p class="statement">把数学推导写成代码<br>用来解决科学计算问题</p>
+ </div>
+</section>
+<section class="clip profile right" id="car0" style="--tint:#ffac72;--paint:#ff6419;--size:338px" data-start="108.875" data-duration="4.0" data-track-index="3">
+ <div class="veil"></div>
+ <div class="film-no" data-layout-allow-occlusion="true" data-layout-allow-overflow="true" aria-hidden="true"><strong>52</strong></div>
+ <div class="ink">
+  <div class="marque"><span class="metalline"></span><b>Anthropic</b><span class="when">2026.11<small>发布</small></span></div>
+  <div class="model">CLAUDE</div><div class="series">FABLE 5.2</div>
+  <div class="lineart"></div>
+  <p class="statement">能梳理大型代码库<br>协助工程师迁移软件系统</p>
+ </div>
+</section>
+<div class="clip" id="end" data-track-index="2" data-start="128.54166666666666" data-duration="0.25"></div>
+</div>
+<script>
+window.__timelines=window.__timelines||{};
+const tl=gsap.timeline({paused:true})
+const cuts=[24.583333333333332, 29.625, 34.791666666666664, 47.333333333333336, 55.333333333333336, 64.29166666666667, 71.04166666666667, 77.79166666666667, 86.54166666666667, 95.79166666666667, 104.875, 119.04166666666667]
+const gains=cuts.map(()=>({phase:0}))
+const move=(id,y)=>gsap.quickSetter(id,"y","px")
+const moveRank=move("#positions"), moveRival=move("#lineup")
+function updateRows(){
+  const n=gains.reduce((a,b)=>a+b.phase,0)
+  moveRank(-94*n)
+  moveRival(-76*n)
+  for(const id of ["positions","lineup"]){
+    Array.from(document.getElementById(id).children).forEach((el,j)=>{
+      el.style.visibility=Math.abs(j-n)<.99999?"inherit":"hidden"
+    })
+  }
+}
+tl.fromTo('#signature',{opacity:0,y:25},{opacity:1,y:0,duration:.36,ease:'power3.out'},.07)
+  .fromTo('#signature p',{y:21,opacity:0},{y:0,opacity:1,duration:.28,ease:'power4.out'},.3)
+  .to('#signature',{opacity:0,duration:.22},3.57)
+  .fromTo('#warm',{x:-77,opacity:0},{x:0,opacity:1,duration:.23,ease:'power4.out'},13.621666666666668)
+  .to('#warm',{opacity:0,duration:.2},15.741666666666665)
+  .fromTo('#tower',{opacity:0,x:-50},{opacity:1,x:0,duration:.3,ease:'power4.out'},17.761666666666667)
+  .fromTo('#deck',{opacity:0},{opacity:1,duration:.22},17.93166666666667)
+cuts.forEach((t,i)=>tl.set(gains[i],{phase:1,onUpdate:updateRows},t+1/48))
+tl.to('#tower',{opacity:0,duration:.24},122.48166666666667)
+tl.fromTo('#win',{opacity:0},{duration:.01,opacity:1},126.79166666666667)
+;['#big','#cheq','#champ','#sub'].forEach((key,j)=>{
+ const at=126.79166666666667+[0,.085,.145,.19][j]
+ tl.set(key,{opacity:0},0)
+ tl.set(key,{opacity:1},at)
+ tl.fromTo(key,{y:[68,38,49,33][j]},{y:0,duration:[.21,.13,.17,.14][j],ease:'power4.out'},at)
+})
+tl.fromTo('#end',{opacity:0},{opacity:1,duration:.212,ease:'sine.inOut'},128.53966666666668)
+
+const windows=[[11, 20.291666666666668, 24.291666666666668, 1, false], [10, 25.291666666666668, 29.291666666666668, -1, false], [9, 30.458333333333332, 34.458333333333336, 1, false], [12, 35.291666666666664, 39.333333333333336, -1, true], [8, 41.583333333333336, 45.583333333333336, -1, true], [7, 49.833333333333336, 53.833333333333336, 1, false], [6, 58.291666666666664, 62.291666666666664, -1, false], [5, 65.79166666666667, 69.79166666666667, -1, true], [4, 72.29166666666667, 76.29166666666667, 1, true], [3, 78.79166666666667, 82.79166666666667, -1, true], [2, 88.54166666666667, 92.54166666666667, 1, true], [1, 99.79166666666667, 103.79166666666667, 1, true], [0, 108.875, 112.875, -1, true]]
+for(const [i,a,b,side,flag] of windows){
+ const root='#car'+i
+ const dur=b-a
+ tl.to('#tower',{opacity:0,duration:.15,ease:'power1.in'},a-.15)
+ tl.fromTo('#tower',{opacity:0},{opacity:1,duration:.14,ease:'power1.out',immediateRender:false},b)
+ tl.fromTo(root,{opacity:0},{opacity:1,duration:.19,ease:'sine.out'},a)
+ tl.fromTo(root+' .film-no',{x:138*side,scale:.98},{x:-80*side,scale:1.046,duration:dur,ease:'none'},a)
+ tl.fromTo(root+' .film-no strong',{y:340,opacity:0},{y:0,opacity:.72,duration:.38,ease:'expo.out'},a+.015)
+ tl.fromTo(root+' .ink',{x:-8*side},{x:23*side,duration:dur,ease:'none'},a)
+ tl.fromTo(root+' .model',{x:-190*side,opacity:0},{x:0,opacity:1,duration:.34,ease:'expo.out'},a+.055)
+ tl.fromTo(root+' .marque',{x:-110*side,opacity:0},{x:0,opacity:1,duration:.32,ease:'power3.out'},a+.105)
+ if(flag)tl.fromTo(root+' .series',{x:110*side,opacity:0},{x:0,opacity:1,duration:.32,ease:'power3.out'},a+.13)
+ tl.fromTo(root+' .lineart',{scaleX:0},{scaleX:1,duration:.34,ease:'power3.out'},a+.12)
+ tl.fromTo(root+' .statement',{y:51,opacity:0},{y:0,opacity:1,duration:.25,ease:'power3.out'},a+.18)
+ tl.to(root,{opacity:0,duration:.2,ease:'sine.in'},b-.2)
+}
+tl.eventCallback('onUpdate',updateRows)
+window.__timelines.neural=tl
+tl.seek(0)
+updateRows()
+</script></body></html>

@@ -1,0 +1,82 @@
+{
+  "GPT-3": {
+    "release": "2020.05",
+    "short": "从少量示例中学会翻译与续写",
+    "about": "给出几组示例，GPT-3 就能模仿格式完成翻译、问答和续写，无需为每个任务重新训练。",
+    "url": "https://openai.com/index/language-models-are-few-shot-learners/"
+  },
+  "GPT-4": {
+    "release": "2023.03",
+    "short": "结合图片和文字解答问题",
+    "about": "同一段提示里可以包含图片和文字。GPT-4 能结合两者回答问题，例如解释图表中的关系。",
+    "url": "https://openai.com/index/gpt-4-research/"
+  },
+  "GPT-5": {
+    "release": "2025.08",
+    "short": "简单问题快答，难题深入推理",
+    "about": "简单问题直接回答。遇到复杂的编程或数学任务，系统会自动选择更深入的推理方式。",
+    "url": "https://openai.com/index/introducing-gpt-5/"
+  },
+  "GPT-6.3": {
+    "release": "2026.12",
+    "short": "能听声音、看视频，持续推进任务",
+    "about": "Astra 可以结合画面和声音分析视频，曾用单机位网球录像还原三维球路。它也能持续编程和测试。",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  "DeepSeek": {
+    "release": "2026.10",
+    "short": "从一句需求开始，写出可玩的游戏",
+    "about": "1017 版用自我反馈改进项目开发。发布演示里，它搭建了故宫的三维模型，还写出了浏览器赛车游戏。",
+    "url": "https://api-docs.deepseek.com/news/news261017/"
+  },
+  "Grok": {
+    "release": "2026.09",
+    "short": "长时间编程，边做边检查结果",
+    "about": "训练中增加了耗时较长的编程与知识工作，让模型在提交答案前更仔细地验证自己的步骤。",
+    "url": "https://x.ai/news/grok-4-7"
+  },
+  "GLM": {
+    "release": "2026.11",
+    "short": "反复使用同一组网络层来推理",
+    "about": "智谱在这款旗舰模型中采用循环式 Transformer，让同一组网络层多次处理信息，用于复杂编程和推理。",
+    "url": "https://z.ai/blog/glm-5.4?lang=en"
+  },
+  "Qwen": {
+    "release": "2026.11",
+    "short": "能看图读文，分步调用工具",
+    "about": "通义千问把视觉理解融入模型本身，能够读取图文材料，结合推理和工具完成多步工作。",
+    "url": "https://qwen.ai/blog/qwen4-max"
+  },
+  "Muse": {
+    "release": "2026.10",
+    "short": "读懂租约，找出关键条款",
+    "about": "Meta 为多步代理任务开发的模型。它可以从租约或保险文件中提取条件，帮人梳理接下来该做什么。",
+    "url": "https://about.fb.com/news/2026/10/introducing-muse-wonder-models/"
+  },
+  "Kimi": {
+    "release": "2026.10",
+    "short": "一次读入百万词元，跨文档找线索",
+    "about": "长上下文让 Kimi 一次容纳大批文档或代码，适合跨文件编程、三维创作和研究资料整理。",
+    "url": "https://forum.moonshot.ai/t/kimi-k3-1-pro-has-launched-start-exploring-now/629",
+    "announcement": "https://www.moonshot.ai/"
+  },
+  "MiniMax": {
+    "release": "2026.12",
+    "short": "读图写代码，连续完成多步开发",
+    "about": "M4 将图像和文本一起处理，面向需要多轮调用工具、修改和测试代码的开发任务。",
+    "url": "https://www.minimax.io/blog/forge-v2",
+    "announcement": "https://code.minimax.io/tools/minimax-m4"
+  },
+  "Gemini": {
+    "release": "2026.11",
+    "short": "把数学推理用进科学计算",
+    "about": "Google DeepMind 的 Neon 面向复杂编程和分析推理，能把数学推导与代码结合来处理科研问题。",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+  },
+  "Claude": {
+    "release": "2026.11",
+    "short": "理解大型代码库，协助软件迁移",
+    "about": "Anthropic 改进了 Fable 的编程、推理和视觉理解能力，工程团队曾用它处理复杂的软件迁移。",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+  }
+}

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>AI 大奖赛 · 63 号分站回看</title>
+<style>
+@font-face{font-family:Pit;src:url('@@race@@') format('woff2');font-style:italic;font-weight:800}
+@font-face{font-family:Numeral;src:url('@@num@@') format('woff2');font-weight:600}
+@font-face{font-family:Display;src:url('@@body@@') format('woff2');font-weight:700}
+:root{--mint:#5bffd2;--paper:#f0f5f3;--mid:#a2b6b6;--line:#273134;--tint:#112826;--bg:#080f12;--text:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:Numeral,ui-monospace,monospace}
+*{box-sizing:border-box}body,h1,h2,p,button,figure{margin:0}html{background:var(--bg);color:var(--paper);font:15px/1.5 var(--text)}body{padding:0 clamp(16px,3.4vw,72px) 24px}button,a{color:inherit;font:inherit;cursor:pointer}button{padding:0;background:none;border:0;text-align:inherit}a{text-decoration:none}a:hover,button:hover{color:var(--mint)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}svg{display:block}img{display:block;max-width:100%}svg.ico{width:17px;height:17px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none;flex-shrink:0}
+.wrap{max-width:1620px;margin-inline:auto}
+header,.wordmark,.logo,.tools,header a,nav,nav button,.starting,.tag,.facts,.float,.flag,.feature,.context,.switch,.roster-head,.stats,.ref,.sources,.intro,.goal,.key{display:flex;align-items:center}
+header{justify-content:space-between;min-height:79px;border-bottom:1px solid var(--line);gap:16px}
+.wordmark{gap:21px}.logo{gap:11px}.logo svg{width:48px;height:34px;color:var(--mint)}
+.wordmark strong{font:italic 800 27px/.89 Pit,sans-serif;letter-spacing:.1px}.wordmark strong i{color:var(--mint)}
+.wordmark span{padding-left:22px;border-left:1px solid #3c4749;font-weight:600;letter-spacing:1.3px;font-size:14px}
+.tools{gap:26px;font-size:14px;font-weight:600}
+header a{gap:7px}.screen{font:600 13px/1 var(--mono);padding:3px 5px;border:1px solid currentColor;border-radius:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(389px,31%,510px);gap:clamp(24px,2.7vw,48px);padding-top:27px}
+.left,.right{min-width:0}
+.intro{justify-content:space-between;gap:10px;margin-bottom:19px}
+h1{font:800 clamp(30px,3.05vw,51px)/1.12 Display,var(--text);letter-spacing:-.6px;transform:skew(-7deg);padding-left:2px}
+.goal{color:var(--mid);gap:18px;font:600 13px/1.1 var(--mono);letter-spacing:.3px}.goal i{color:#486165;font-style:normal}.goal svg{color:var(--mint)}
+.stage{width:100%;aspect-ratio:20/9;position:relative;background:#101b1e;isolation:isolate;overflow:hidden}
+video,.launch{width:100%;height:100%;position:absolute;inset:0;display:block;border:0;object-fit:contain}
+.launch{color:white;background:linear-gradient(0deg,rgba(2,9,13,.75),transparent 28%);transition:opacity .22s ease;display:flex;align-items:flex-end;padding:0 0 clamp(16px,1.9vw,34px) clamp(17px,2.15vw,36px)}
+.launch[hidden],.fail[hidden]{display:none}.starting{gap:13px}
+.starting>span{display:grid;place-items:center;background:var(--mint);color:#071216;width:52px;aspect-ratio:1;border-radius:50%;transition:transform .24s ease}
+.starting svg{width:20px;margin-left:3px}.launch:hover .starting>span{transform:scale(1.08)}
+.starting b{font-size:18px;letter-spacing:.9px}.starting time{font:600 14px/1 var(--mono);color:#d2dfdc}
+.fail{display:grid;place-items:center;position:absolute;inset:auto 0 0;text-align:center;padding:16px;background:#281c12ed;color:#ffdcaa;font-weight:600;z-index:3}
+.context{justify-content:space-between;min-height:52px;gap:12px;border-bottom:1px solid var(--line)}
+.tag{font:600 14px/1 var(--mono);color:var(--mint);gap:11px}.tag span{color:var(--mid);font:13px/1.4 var(--text);border-left:1px solid #3c484b;padding-left:11px}
+nav{gap:19px}nav button{font-size:13px;gap:6px;font-weight:600}nav .ico{width:15px}
+.facts{display:grid;grid-template-columns: .9fr 1.05fr 1.55fr 1.75fr;gap:9px;margin:4px 0 5px;padding:18px 0}
+.fact{display:grid;gap:3px}.fact+.fact{border-left:1px solid var(--line);padding-left:clamp(11px,1.6vw,28px)}
+.fact>span{font-size:12px;color:var(--mid);letter-spacing:.4px}
+.fact em{display:none;font:600 9px/1 var(--mono)}.fact strong{white-space:nowrap;font:italic 800 clamp(35px,3.3vw,52px)/1 Pit}.fact:first-child strong{color:var(--mint)}
+.fact strong small{font:600 12px/1 var(--mono);color:var(--mid)}
+#rival{font:700 clamp(20px,2vw,30px)/1.12 Display,var(--text);letter-spacing:-.6px;white-space:nowrap}
+.namebox{display:flex;align-items:center;height:clamp(35px,3.3vw,52px);gap:9px}.bar{display:block;background:#fff;width:7px;height:23px;transform:skew(-11deg);border:.5px solid #ffffff55}
+.map{justify-self:stretch;position:relative}.map svg{width:100%;max-width:247px;margin-left:auto}.map path,.map line{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.feature{position:relative;isolation:isolate;background:#dee7e5;color:#0c191a;overflow:hidden;min-height:164px;padding:18px 24px;justify-content:space-between;gap:12px}
+.feature:before{content:'';position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(110deg,transparent 0px 40px,#acbab837 41px 42px);mask-image:linear-gradient(90deg,black,transparent 55%)}
+.feature .auto{width:48%;position:relative;align-self:stretch;display:flex;align-items:center;justify-content:center;padding-top:10px;min-height:118px}
+.auto img{width:100%;position:relative;filter:drop-shadow(0 6px 4px #09181940)}.auto .bib{position:absolute;left:3%;top:-14px;font:italic 800 clamp(103px,9.6vw,154px)/1 Pit;color:#b4c5c3;opacity:.64}
+.copy{width:49%;position:relative}.key{gap:8px;color:#324b48;font-size:12px;font-weight:700;letter-spacing:.3px}
+.key .mini{font:italic 800 20px/1 Pit;background:#0c191a;color:white;padding:3px 11px 3px 7px;clip-path:polygon(0 0,100% 0,85% 100%,0 100%)}
+.copy h2{font:700 clamp(19px,1.8vw,29px)/1.12 Display,var(--text);margin:6px 0 7px;letter-spacing:-.5px;overflow-wrap:anywhere}
+.copy p{text-wrap:pretty;font-size:13px;line-height:1.58;color:#233a38}
+.switch{height:48px;gap:24px;border-bottom:1px solid var(--line)}
+.switch button{position:relative;font-size:17px;font-weight:700;height:100%;color:var(--mid)}
+.switch button[aria-pressed=true]{color:var(--paper)}
+.switch button[aria-pressed=true]:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--mint);transform:skewX(-18deg)}
+.switch button:hover{color:var(--mint)}
+.switch a{margin-left:auto;gap:6px;display:flex;align-items:center;color:var(--mid);font-size:12px}
+.switch a:hover{color:var(--mint)}
+.roster-head{font-size:12px;color:var(--mid);justify-content:space-between;height:39px;padding:0 9px 0 5px}
+.row{display:grid;grid-template-columns:29px clamp(80px,7.15vw,116px) 1fr 64px;align-items:center;width:100%;gap:9px;min-height:53px;padding:5px 10px 5px 6px;border-bottom:1px solid #1c282a;position:relative;transition:background .17s}
+.row:hover{background:#142123;color:var(--paper)}.row.active{background:#12322e}.row.active:before{content:'';width:3px;height:100%;background:var(--mint);position:absolute;left:-1px}
+.row.active .place,.row.active .result{color:var(--mint)}.place{font:italic 800 23px/1 Pit;color:#bbcbcb;text-align:center}
+.row img{width:100%;margin:2px auto 0;filter:drop-shadow(0 2px 1px #0009)}
+.row .name{min-width:0;font:700 clamp(15px,1.14vw,18px)/1.13 Display,var(--text);letter-spacing:-.2px;overflow-wrap:anywhere}
+.row .name small{display:block;font:12px/1.3 Display,var(--text);color:var(--mid);letter-spacing:0;margin-top:3px}
+.result{font:600 17px/1.2 var(--mono);text-align:right;position:relative;justify-self:stretch}
+.result.text{font:600 12px/1.4 var(--text);color:var(--mid)}.result .play{display:none}
+.row:hover .result .val,.row:focus-visible .result .val{visibility:hidden}
+.row:hover .result .play,.row:focus-visible .result .play{display:flex;align-items:center;justify-content:flex-end;gap:5px;position:absolute;inset:0;color:var(--mint);font:600 12px/1 var(--text)}
+.row .play svg{width:10px}
+.ref{justify-content:space-between;margin-top:16px;gap:12px;font-size:12px;color:var(--mid)}.ref a,.sources a{display:inline-flex;align-items:center;gap:6px;color:var(--paper)}
+.ref a:hover,.sources a:hover{color:var(--mint)}
+details{border-top:1px solid var(--line);margin:30px 0 14px;padding-top:20px;color:var(--mid);font-size:13px}
+summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;font-weight:600;color:var(--paper);font-size:15px}
+summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-size:20px;color:var(--mint)}details[open] summary:after{content:'−'}details p{max-width:1030px;line-height:1.85;margin:9px 0}
+.sources{gap:24px;flex-wrap:wrap;margin:13px 0 16px}.sources a{border-bottom:1px solid #47605c;padding-bottom:1px}
+.footer{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid var(--line);padding:16px 0 0;color:#93a7a7;font-size:12px;gap:16px}
+.footer span{font:600 11px/1.5 var(--mono);letter-spacing:1px;text-align:right}
+@media (min-width:1420px){.row{min-height:57px}.feature{min-height:184px}.copy p{font-size:14px}}
+@media (max-width:1160px){.goal{gap:9px;font-size:11px}.row{grid-template-columns:24px 79px minmax(0,1fr) 54px;gap:7px}.row .name{font-size:15px}.feature{padding:16px;gap:12px}.copy p{font-size:12px}.fact strong small{font-size:10px}.fact+.fact{padding-left:11px}.context{gap:5px}nav{gap:13px}nav button{font-size:12px}.tag{font-size:12px;gap:6px}.tag span{padding-left:7px;font-size:12px}}
+@media (min-width:981px){.left{align-self:start;position:sticky;top:14px}}
+@media (max-width:980px){body{padding-inline:clamp(16px,5vw,46px)}main{display:block;padding-top:22px}.left{display:contents}.viewer{position:sticky;top:0;z-index:5;background:var(--bg)}.intro{margin-bottom:14px}header{min-height:65px}.tools{gap:20px}.logo svg{width:39px}.wordmark strong{font-size:24px}.wordmark span{font-size:13px}.fact strong{font-size:42px}.map svg{max-width:200px}.feature{padding:16px 24px;min-height:148px;margin-bottom:18px}.auto .bib{font-size:121px;top:-7px}.copy h2{font-size:23px}.row{min-height:55px;grid-template-columns:34px 125px minmax(0,1fr) 74px;gap:16px}.row .name{font-size:17px}.tag{font-size:14px}.switch{gap:26px}.switch button{font-size:17px}.row:hover .result .val{visibility:visible}.row:hover .result .play{display:none}.roster-head{height:35px}.sources{gap:15px}.tag span{font-size:13px}nav{gap:18px}nav button{font-size:13px}}
+@media (max-width:635px){.sim{display:none}.fact strong small{display:none}.fact em{display:inline}.copy p{text-wrap:balance}.launch{background:linear-gradient(0deg,#051014d4,transparent 46%)}header{min-height:58px}.tools{gap:15px;font-size:12px}.tools .ico{width:14px;height:14px}.wordmark span,.tools .wide,.goal span:nth-last-of-type(1),.goal i:nth-last-of-type(1){display:none}.logo{gap:7px}.logo svg{width:34px;height:27px}.wordmark strong{font-size:20px}.screen{font-size:12px}.intro h1{font-size:30px}.goal{gap:8px;font-size:11px}.goal svg{width:14px}.intro{margin-bottom:14px}.context{min-height:45px}.launch{padding:15px}.starting{gap:9px}.starting b{font-size:14px}.starting>span{width:36px}.starting time{font-size:12px}.starting svg{width:14px}nav button{font-size:12px}nav{gap:14px}nav button .ico{display:none}.tag,.tag span{font-size:11.5px}.facts{grid-template-columns:.85fr 1fr 1.45fr 1.5fr;padding:10px 0 12px;gap:4px}.fact+.fact{padding-left:9px}.fact strong{font-size:31px}.fact strong small{font-size:9px}.fact>span{font-size:10.5px}.namebox{height:31px;gap:5px}#rival{font-size:17px}.bar{height:16px;width:4px}.feature{gap:9px;padding:13px;min-height:111px;margin-bottom:11px}.feature .auto{width:42%;min-height:85px}.auto .bib{top:1px;font-size:74px}.copy{width:55%}.copy h2{font-size:17px;margin:3px 0}.copy p{font-size:11.5px;line-height:1.45}.key{font-size:10.5px;gap:4px}.key .mini{font-size:16px}.row{grid-template-columns:26px clamp(68px,21vw,103px) minmax(0,1fr) 50px;gap:7px;padding-inline:4px 7px}.row .name{font-size:15.5px}.row .name small{font-size:11px}.result{font-size:15px}.place{font-size:21px}.switch{gap:22px}.switch button{font-size:16px}.roster-head{font-size:11px}.footer{display:block}.footer span{display:block;text-align:left;margin-top:7px}.ref{font-size:11px;gap:7px}.sources{gap:12px;font-size:12px}}
+@media(max-width:380px){.starting time{display:none}.fact em{font-size:8px}.facts{grid-template-columns:.82fr 1.11fr 1.35fr 1.37fr}body{padding-inline:11px}.copy p{font-size:11px}nav{gap:10px}.tag{font-size:11px}.context{min-height:42px}.tag span{max-width:95px;font-size:11px}.feature{padding:10px 9px}.row{gap:6px}.row .name{font-size:14.5px}#rival{font-size:15px}.fact+.fact{padding-left:6px}.tools{gap:9px}.tools svg{display:none}.result.text{font-size:11px}.goal{font-size:10px;gap:6px}}
+@media(max-height:540px) and (orientation:landscape){.viewer,.left{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.key{flex-wrap:wrap}.key a{font:600 12px/1 var(--mono);margin-left:auto;display:flex;align-items:center;gap:4px;color:#064c42;border-bottom:1px solid #6b938d;padding:3px 0}.key a:hover{color:#006052}.key a:after{content:"↗";font:600 13px/1 var(--text)}.row .name small{font-family:var(--text);font-weight:450;font-size:11.5px;font-variant-numeric:tabular-nums}.row .name small time{font-family:var(--mono);font-size:11px;color:#c2d2d1}.copy h2{margin-top:9px}.feature{min-height:190px}
+@media(max-width:980px){.feature{min-height:153px}}
+@media(max-width:635px){.row .name small,.row .name small time{font-size:10.5px}.copy h2{margin-top:5px}.key a{font-size:10px;margin-left:0}.feature{min-height:140px}.feature .auto{width:38%}.feature .copy{width:59%}.key span#team{max-width:100%}.row .name small b{display:none}}
+.replays{display:flex;align-items:center;flex-wrap:wrap;column-gap:20px;row-gap:4px;margin-top:10px}.replays button{display:inline-flex;align-items:center;gap:6px;border:0;padding:4px 0;font-weight:700;font-size:13px;line-height:1.3;color:#035849}.replays .ico{width:13px;height:13px}.replays button:hover{text-decoration:underline;text-underline-offset:4px}.replays button:focus-visible{outline-color:#035849}.feature .copy{min-width:0}
+@media (max-width:635px){.replays{margin-top:5px;column-gap:13px}.replays button{font-size:12px;gap:3px}.replays .ico{width:11px;height:11px}}
+.tag{min-width:0}.tag span{overflow-wrap:anywhere}nav{flex-shrink:0}
+#inspect[hidden],#transport[hidden]{display:none}
+#inspect{border-left:1px solid #3c484b;padding-left:15px;color:var(--mint)}
+#inspect[aria-expanded="true"]{color:var(--paper)}
+#transport{border-bottom:1px solid var(--line);padding:9px 0 7px;font-size:13px}
+.scrub,.marks,.markList,#frame-readout{display:flex;align-items:center;gap:16px}
+.marks{justify-content:space-between}
+#matchLink{height:30px;display:flex;align-items:center;gap:3px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--mint)}
+#matchLink[hidden]{display:none}#matchLink svg{width:13px;height:13px}
+@media(max-width:416px){#matchLink svg{display:none}#matchLink,.markList button{font-size:11px}}
+@media(max-width:352px){.marks .markList{gap:7px}.marks #frame-readout{gap:5px;font-size:10px}.marks #counter{font-size:11px}}
+#transport button{font-weight:600;line-height:2.45;white-space:nowrap}
+#transport button:disabled{color:#667b7b;cursor:default}
+#scrubber{flex:1;min-width:48px;accent-color:var(--mint);margin:0;cursor:pointer}
+#frame-readout{gap:11px;color:var(--mid);font-size:12px}
+#counter{color:var(--mint);font:600 14px/1 var(--mono)}
+#resume{display:flex;align-items:center;gap:6px;color:var(--mint)}
+#resume svg{width:10px}#resume:hover{color:var(--paper)}
+.markList{gap:18px}.markList button{color:#c2d5d2;font-size:12px}
+.markList button:hover,.markList button[aria-current=true]{color:var(--mint)}
+@media(max-width:635px){
+ .context{gap:8px}.tag,.scrub,.marks,#frame-readout{gap:8px}.tag span{padding-left:7px}
+ nav,.markList{gap:12px}#inspect{padding-left:10px}
+ #transport{font-size:12px;padding:6px 0 4px}#frame-readout{font-size:11px}#counter{font-size:12px}
+ #transport button{line-height:2.8}
+}
+@media(max-width:380px){nav,.markList{gap:9px}#inspect{padding-left:8px}#resume svg{display:none}}
+a.director{color:var(--mint);gap:8px}.director svg{width:16px;height:16px;stroke-width:1.8}
+.insert-group{margin:19px 0 2px;padding-top:15px;border-top:1px solid var(--line)}
+.insert-heading{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}
+.insert-heading h2{font-size:15px;letter-spacing:.8px;line-height:1.3;font-weight:650}
+.insert-heading a{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mint);font-weight:600}
+.insert-heading svg{width:11px;height:12px;fill:currentColor}
+.extras{display:flex;align-items:center;gap:clamp(15px,2vw,26px)}
+.extras .bench{color:#ffc46b}.extras .bench svg{fill:none;stroke:currentColor;width:16px;height:16px;stroke-width:1.6}
+@media(max-width:380px){.extras{gap:12px}.extras .bench svg{width:13px;height:13px}.extras a{gap:4px}}
+.filmstrip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(5px,.65vw,12px)}
+.filmstrip button,.filmstrip a{color:#c0d0d1;font-size:13px;display:flex;flex-direction:column;align-items:flex-start;gap:7px;white-space:nowrap;line-height:1.3;font-weight:600;text-align:left;min-width:0}
+.filmstrip img{display:block;width:100%;aspect-ratio:1.68;object-fit:cover;object-position:50% 50%;border-radius:2px}
+.filmstrip button:is([aria-current=true],:hover,:focus-visible),.filmstrip a{color:var(--mint)}
+.filmstrip button:is([aria-current=true],:hover,:focus-visible) img,.filmstrip a:is(:hover,:focus-visible) img{outline:2px solid var(--mint);outline-offset:-2px}
+@media(min-width:981px) and (max-width:1220px){.filmstrip button,.filmstrip a{font-size:12px}}
+@media(max-width:760px){.filmstrip{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px 9px}.insert-group{padding-top:12px;margin-top:18px}.filmstrip img{aspect-ratio:1.92}.filmstrip button,.filmstrip a{font-size:12px;gap:6px}.tools{gap:17px}.wordmark span{display:none}}
+@media(max-width:545px){.tools{gap:14px}.tools .garage{display:none}.tools .director svg{width:14px}.tools a.director{gap:6px}.filmstrip{gap:12px 8px}.insert-heading h2{font-size:14px}.insert-heading a{font-size:12px}}
+@media(max-width:379px){.logo strong{font-size:18px}.logo svg{width:28px}.tools{gap:10px}.director svg{display:none}.tools a.director{font-size:12px}.tools a:has(.screen) svg{display:none}.filmstrip{column-gap:6px}}
+.extras a,.insert-heading h2{white-space:nowrap}
+@media(max-width:620px){.insert-heading{display:block}.extras{justify-content:space-between;gap:5px;margin-top:10px}.extras a{font-size:12px;gap:5px}}
+@media(max-width:425px){.extras{gap:12px}.extras a{gap:4px}.extras .bench svg{width:13px;height:13px}}
+@media(max-width:382px){.extras svg,.extras .bench svg{display:none}.extras{gap:6px}}
+@media(max-width:342px){.insert-heading h2{font-size:13px;letter-spacing:0}.extras{gap:3px}}
+.feature .auto{cursor:pointer;transition:color .2s ease;color:#155951;text-decoration:none}
+.feature .auto .enterGarage{display:inline-flex;position:absolute;align-items:center;top:1px;right:0;gap:5px;font:650 12px/1 var(--text);border-bottom:1px solid #36948675;padding:0 0 3px}
+.enterGarage svg{width:14px;height:14px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none}
+.feature .auto:hover .enterGarage{color:#072821;border-bottom-color:#072821}.feature .auto:focus-visible{outline:2px solid #1d6b5a;outline-offset:3px}
+@media(max-width:980px){.feature .auto .enterGarage{top:-5px}}
+@media(max-width:635px){.feature .auto .enterGarage{top:0;font-size:11px;gap:3px}.enterGarage svg{width:12px;height:12px}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="play" viewBox="0 0 16 18"><path fill="currentColor" d="M0 1.6c0-1.15 1.1-1.64 2.1-1.05l12.4 7.24c1 .6 1 1.82 0 2.42L2.1 17.45C1.1 18 0 17.54 0 16.4z"/></symbol>
+<symbol id="rew" viewBox="0 0 24 24"><path d="M4 5v6h6M4.7 10A8 8 0 1 1 6 17"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M4 21V4c6-5 10 4 17 0v11c-7 4-11-5-17 0"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</defs></svg>
+<div class="wrap">
+<header>
+<div class="wordmark">
+<div class="logo">
+<svg viewBox="0 0 54 35" aria-hidden="true"><g fill="currentColor" transform="translate(9 1) skewX(-15)"><path d="M0 0h8v8H0zM8 8h8v8H8zM0 16h8v8H0zM16 0h27v8H16zM24 8h12v8H24zM16 16h13v8H16zM8 24h14v8H8z"/></g></svg>
+<strong>NEURAL <i>GRAND PRIX</i></strong>
+</div><span>赛道特别版</span>
+</div>
+<div class="tools">
+<a href="决胜弯·导播台.html" class="director" data-external target="_blank" rel="noopener" title="同步切换决胜弯的四个机位"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h8v7H2zM14 3h8v7h-8zM2 14h8v7H2zM14 14h8v7h-8z"/></svg>导播台</a>
+<a class="garage" href="13车图鉴.png" target="_blank" rel="noopener">车队图鉴<svg class="ico"><use href="#ext"/></svg></a>
+<a data-external href="AI大奖赛·4K.mp4" target="_blank" rel="noopener" aria-label="打开 4K 正片"><span class="screen">4K</span><span class="wide">打开正片</span><svg class="ico"><use href="#ext"/></svg></a>
+</div>
+</header>
+<main>
+<section class="left" aria-label="正片与赛道回放">
+<div class="intro"><h1>AI 大奖赛</h1><div class="goal"><svg class="ico" aria-hidden="true"><use href="#flag"/></svg><span>2.700 KM</span><i>/</i><span>13 CARS</span><i>/</i><span>02:09</span></div></div>
+<div class="viewer">
+<div class="stage">
+<video id="film" playsinline preload="metadata" controls poster="@@POSTER@@" src="AI大奖赛·高清.mp4" aria-label="AI 大奖赛正片"></video>
+<button id="launch" class="launch" aria-label="播放正片，时长约两分九秒" hidden><span class="starting"><span><svg viewBox="0 0 16 18"><use href="#play"/></svg></span><b>播放正片</b><time>02:09</time></span></button>
+<p id="fail" class="fail" role="alert" hidden>请把《AI大奖赛·高清.mp4》与本页放在同一文件夹后重新打开。</p>
+</div>
+<div class="context"><div class="tag"><time id="tc">00:00</time><span id="shot"></span></div>
+<nav aria-label="快速跳转"><button data-jump="0"><svg class="ico"><use href="#rew"/></svg>片头</button><button data-jump="13.541667" title="从发车灯亮起前开始回看">发车</button><button data-jump="106.875" title="从最后 22 秒开始回看">争冠</button><button data-jump="122.59"><svg class="ico"><use href="#flag"/></svg>冲线</button><button id="inspect" aria-expanded="false" aria-controls="transport" title="暂停后逐帧查看" hidden>逐帧</button></nav></div>
+<div id="transport" role="group" aria-label="逐帧回看" hidden>
+<div class="scrub">
+<button id="prev" aria-keyshortcuts="," title="逗号键">上一帧</button>
+<input type="range" id="scrubber" min="1" max="3091" step="1" value="1" aria-label="选择画面帧">
+<button id="next" aria-keyshortcuts="." title="句号键">下一帧</button>
+<button id="resume"><svg viewBox="0 0 16 18" aria-hidden="true"><use href="#play"/></svg>继续播放</button>
+</div>
+<div class="marks">
+<output id="frame-readout" for="scrubber"><b id="counter">F0001</b><span id="separation"></span></output>
+<div class="markList"><button data-frame="422">熄灯</button><button data-frame="2858">齐平</button><button data-frame="2972">压线</button><a id="matchLink" hidden href="穿越机·计时台.html#main2858" title="配对当前正片与穿越机画面" data-external target="_blank" rel="noopener">双机位<svg class="ico"><use href="#ext"/></svg></a></div>
+</div>
+</div>
+</div>
+<div class="facts" aria-label="63 号模拟遥测">
+<div class="fact"><span>63 号名次</span><strong id="rank">P13</strong></div>
+<div class="fact"><span><span class="sim">模拟</span>时速<em> km/h</em></span><strong><b id="speed">0</b><small> KM/H</small></strong></div>
+<div class="fact"><span id="rival-label">前车</span><div class="namebox"><i id="color" class="bar"></i><b id="rival">GPT-3</b></div></div>
+<div class="map">
+<svg viewBox="0 0 202 76.5" role="img" aria-label="63 号车在两点七公里环形赛道上的实时位置">
+<path d="@@TRACK@@" stroke="#293b3f" stroke-width="7"/>
+<path d="@@TRACK@@" stroke="#93afac" stroke-width="1.8"/>
+<path d="M83.6 2v14" stroke="#fff" stroke-width="2.6"/>
+<circle id="dot" r="5.6" fill="#5bffd2" stroke="#07181a" stroke-width="1.8" cx="67" cy="9"/>
+<text x="99" y="42.8" font-family="Numeral,monospace" font-size="12" font-weight="600" text-anchor="middle" fill="#b0c9c3">2.700 KM</text>
+</svg>
+</div>
+</div>
+<div id="feature" class="feature" aria-label="所选赛车">
+<a class="auto" id="garage" data-external target="_blank" rel="noopener" href="13车·围场车库.html#63"><span class="bib" id="numb" aria-hidden="true">63</span><img id="cut" alt="63 号车侧视图"><span class="enterGarage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7 12 2 21 7 21 17 12 22 3 17 3 7 12 12 21 7M12 12V22"/></svg>3D 看车</span></a>
+<div class="copy"><div class="key"><span id="num" class="mini">63</span><span id="team"></span><a id="release" target="_blank" rel="noopener"></a></div>
+<h2 id="model"></h2><p id="detail"></p>
+<div class="replays"><button id="watchIntro"><svg class="ico" aria-hidden="true"><use href="#play"/></svg>看介绍</button><button id="watchDuel"><svg class="ico" aria-hidden="true"><use href="#flag"/></svg><span id="duelLabel"></span></button></div></div>
+</div>
+<section class="insert-group" aria-label="赛道特别版选段">
+<div class="insert-heading"><h2>新增镜头</h2><div class="extras"><a href="05号·拆解台.html" class="bench" data-external target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v7m0 6v7M2 12h7m6 0h7M5 5l5 5m4 4 5 5M5 19l5-5m4-4 5-5"/></svg>轮组拆解</a><a href="穿越机·计时台.html" title="穿越机 · 48 秒全程跟随 63 号，点对手看并排瞬间" data-external target="_blank" rel="noopener"><svg viewBox="0 0 16 18" aria-hidden="true"><use href="#play"/></svg>追逐 48 秒</a><a href="AI大奖赛·22秒导播剪辑4K.mp4" title="4K 导播剪辑 · 22 秒看最后一次超车" data-external target="_blank" rel="noopener"><svg viewBox="0 0 16 18" aria-hidden="true"><use href="#play"/></svg>导播 22 秒</a><a href="AI大奖赛·新机位25秒.mp4" data-external target="_blank" rel="noopener"><svg viewBox="0 0 16 18" aria-hidden="true"><use href="#play"/></svg>集锦 25 秒</a></div></div>
+<div class="filmstrip">@@INSERTS@@</div>
+</section>
+</section>
+<section class="right" aria-label="成绩表">
+<div class="switch" role="group" aria-label="成绩表排序">
+<button aria-pressed="true" data-sort="index">综合排名</button><button aria-pressed="false" data-sort="finish">影片赛果</button>
+<a href="能力数据.csv" download><svg class="ico"><use href="#file"/></svg>数据 CSV</a>
+</div>
+<div class="roster-head"><span id="label">剧情设定 · 点车名看介绍</span><span id="metric">片中综合分</span></div>
+<div id="grid"></div>
+<div class="ref"><span id="source">10 个配置 · 3 辆经典车</span><a href="#notes" id="explain">排名依据<svg class="ico"><use href="#ext"/></svg></a></div>
+</section>
+</main>
+<details id="notes">
+<summary>数据和赛事设定</summary>
+<p>影片给 GPT-6.3 Astra 设定的综合分为 66.0，排名第一。Claude Fable 5.2 得 64.8 分，Gemini 4 Neon 得 61.5 分。GPT-3、GPT-4、GPT-5 属于经典展示组。</p>
+<p>其余九款的综合分沿用 2026 年 12 月 12 日的 Artificial Analysis Intelligence Index v5.0.2。该指数对知识工作、编程、科学和通用能力各赋予 25% 的权重。按当日公开原值，Claude 为 64.8，GPT-6.3 为 64.0。数据表末两列保留全部公开原值和组内名次。</p>
+<p>车队旁标注该版本首次公布的年月。点侧视图旁的日期可查发布资料。GPT-3 采用论文公开月份，DeepSeek 采用 1017 版发布月份。</p>
+<p>这是一场虚构的无人方程式比赛。63 号从第十三位出发，超越全场。其余九辆计分车按所选配置的公开指数排列，后面是三辆经典车。「影片赛果」记录 63 号冲线时的全场顺序。车速、位置、比赛结果和赞助关系属于剧情设定，商标归各自权利人所有。</p>
+<p>每辆车的专属镜头中段放慢到 1/36 速。《破风》的节拍保持在每分钟 123 拍。播放器菜单提供可选的中文声音提示。建议用立体声耳机听两次方向相反的赛道掠过声。</p>
+<div class="sources">
+<a href="@@AA@@" target="_blank" rel="noopener">Artificial Analysis 榜单 ↗</a><a href="@@METHOD@@" target="_blank" rel="noopener">评测方法 ↗</a>
+<a href="@@DECIMALS@@" target="_blank" rel="noopener">OnlySOTA 小数分 ↗</a><a href="@@SNAPSHOT@@" target="_blank" rel="noopener">ModelCap 版本对照 ↗</a>
+</div>
+</details>
+<div class="footer"><p>虚构赛事与赞助　·　能力数据采集于 2026 年 12 月 12 日</p><span>NEURAL GRAND PRIX　/　NO. 63</span></div>
+</div>
+<script>
+const data=@@DATA@@
+const byId=id=>document.getElementById(id)
+const {cars,shots,frames}=data,film=byId('film'),launch=byId('launch'),grid=byId('grid')
+const nodes=Object.fromEntries(['tc','rank','speed','rival','rival-label','color','shot','dot','num','numb','cut','model','team','release','detail','metric','source','label','notes','fail'].map(id=>[id,byId(id)]))
+if(window.VTTCue && film.addTextTrack){
+ const subs=film.addTextTrack('captions','中文声音提示','zh-CN')
+ for(const [start,end,line] of data.cues)subs.addCue(new VTTCue(start,end,line))
+ subs.mode='disabled'
+}
+const inserts=[...document.querySelectorAll('[data-first]')]
+const hero=cars.find(c=>c.number==='63')
+const pad=n=>String(n).padStart(2,'0')
+const seconds=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))
+let selected=hero,frame=-1,callback=0
+function show(c){
+ selected=c
+ byId('duelLabel').textContent=c===hero?'看冲线':'看超车'
+ byId('watchIntro').title='专属镜头 · '+seconds(c.seek)
+ byId('watchDuel').title='赛道对决 · '+seconds(c.challenge)
+ nodes.numb.textContent=nodes.num.textContent=c.number
+ nodes.cut.src=c.img;nodes.cut.alt=c.model+' 侧视图'
+ nodes.team.textContent=c.team+' · '+(c.config||'经典组')
+ nodes.model.textContent=c.model
+ nodes.detail.textContent=c.about
+ nodes.release.href=c.url
+ nodes.release.textContent=c.release+' 首发'
+ nodes.release.title='查看 '+c.model+' 发布资料'
+ const garage=byId('garage')
+ garage.setAttribute('href','13车·围场车库.html#'+String(c.number).padStart(2,'0'))
+ garage.setAttribute('aria-label','在 3D 车库中查看 '+c.model)
+ nodes.cut.title='进入 3D 车库　'+c.detail
+ grid.querySelectorAll('.row').forEach(row=>{
+    let active=+row.dataset.id===c.id
+    row.classList.toggle('active',active)
+    row.setAttribute('aria-pressed',String(active))
+ })
+}
+function tick(time=film.currentTime){
+ const index=Math.min(frames.length-1,Math.max(0,Math.floor(time*24+.002)))
+ if(index===frame && time<data.duration)return
+ frame=index
+ const [x,y,v,rank,i,p]=frames[index]
+ if(p>=0&&selected.id!==p)show(cars[p])
+ if(rank===1&&selected!==hero)show(hero)
+ const rival=cars[rank===1?12:rank-2]
+ nodes.tc.textContent=seconds(film.ended?Math.round(data.duration):time)
+ if(nodes.shot.textContent!==shots[i]){
+  nodes.shot.textContent=shots[i]
+  for(const b of inserts)b.setAttribute('aria-current',String(frames[+b.dataset.first-1][4]===i))
+ }
+ nodes.rank.textContent='P'+rank
+ nodes.speed.textContent=v
+ nodes['rival-label'].textContent=rank===1?'领跑者':'前车'
+ nodes.rival.textContent=rival.name
+ nodes.color.style.backgroundColor=rival.color
+ nodes.dot.setAttribute('cx',x);nodes.dot.setAttribute('cy',y)
+}
+const inspect=byId('inspect'),transport=byId('transport'),scrub=byId('scrubber')
+const marks=[...transport.querySelectorAll('[data-frame]')]
+const beats={421:'五盏红灯全亮',422:'五灯同时熄灭',428:'切至 63 号车尾',2858:'与 52 号前翼齐平',2972:'63 号率先压线'}
+// A storyboard has held images, even when loaded via the same blob URL
+// mechanism as a frame-accurate film. Use its declared editorial mode.
+const storyboard=film.hasAttribute('data-storyboard')
+inspect.hidden=storyboard
+scrub.max=frames.length
+function stopAt(n){
+ if(storyboard)return
+ if(film.error)return missing()
+ n=Math.max(1,Math.min(frames.length,Math.round(n)))
+ film.pause()
+ stopFollowing()
+ film.controls=false;launch.hidden=true;transport.hidden=false
+ inspect.setAttribute('aria-expanded','true')
+ inspect.textContent='收起'
+ inspect.title='收起逐帧工具，保留暂停画面'
+ // Seek to the centre of the exposure, away from either rounding boundary.
+ const t=(n-.5)/24
+ film.currentTime=t
+ tick(t)
+ scrub.value=n
+ scrub.setAttribute('aria-valuetext','第 '+n+' 帧，共 '+frames.length+' 帧')
+ byId('prev').disabled=n<=1
+ byId('next').disabled=n>=frames.length
+ byId('counter').textContent='F'+String(n).padStart(4,'0')
+ const matchLink=byId('matchLink')
+ matchLink.hidden=n<data.comparison[0]||n>data.comparison[1]
+ if(!matchLink.hidden)matchLink.href='穿越机·计时台.html#main'+n
+ const d=data.gaps[n]
+ byId('separation').textContent=beats[n]||(d===undefined?'24 帧 / 秒':(d>0?'领先':'落后')+' 52 号 '+(Math.abs(d)/100).toFixed(2)+' 米')
+ for(const b of marks)b.setAttribute('aria-current',String(+b.dataset.frame===n))
+}
+function closeInspect(){
+ if(transport.hidden)return
+ transport.hidden=true;film.controls=true
+ inspect.setAttribute('aria-expanded','false')
+ inspect.textContent='逐帧';inspect.title='暂停后逐帧查看'
+}
+inspect.addEventListener('click',()=>transport.hidden?stopAt(1+Math.floor(film.currentTime*24+.002)):closeInspect())
+byId('prev').addEventListener('click',()=>stopAt(+scrub.value-1))
+byId('next').addEventListener('click',()=>stopAt(+scrub.value+1))
+byId('resume').addEventListener('click',()=>{go(film.currentTime);film.focus({preventScroll:true})})
+scrub.addEventListener('input',()=>stopAt(+scrub.value))
+for(const b of marks)b.addEventListener('click',()=>stopAt(+b.dataset.frame))
+document.addEventListener('keydown',e=>{
+ if(transport.hidden||e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='Escape'){closeInspect();inspect.focus({preventScroll:true});return}
+ if(e.code!=='Period'&&e.code!=='Comma')return
+ e.preventDefault();stopAt(+scrub.value+(e.code==='Period'?1:-1))
+})
+function seekHash(){
+ const m=location.hash.match(/^#frame=(\d{1,4})$/)
+ if(m&&Number(m[1])>0&&Number(m[1])<=frames.length&&film.readyState>=1)stopAt(+m[1])
+}
+function missing(){
+ if(film.error){
+  launch.hidden=true
+  nodes.fail.hidden=false
+ }
+}
+film.addEventListener('error',missing)
+if(!film.error){film.controls=false;launch.hidden=false}else missing()
+function go(t){
+ if(film.error)return missing()
+ closeInspect()
+ launch.hidden=true;film.controls=true
+ film.currentTime=t
+ tick(t)
+ film.play().catch(()=>{if(film.error)missing()})
+}
+function table(sort){
+ const aa=sort==='index'
+ document.querySelectorAll('[data-sort]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.sort===sort)))
+ nodes.metric.textContent=aa?'片中综合分':'发车位'
+ nodes.source.textContent=aa?'10 个配置 · 3 辆经典车':'虚构赛果 · 共 13 辆车'
+ nodes.label.textContent=aa?'剧情设定 · 点车名看介绍':'冠军冲线时的名次'
+ const rows=cars.slice().sort((a,b)=>((a[sort]||24)-(b[sort]||24))||a.id-b.id)
+ grid.innerHTML=rows.map(c=>{
+   const classic=aa&&!c.index
+   const pos=aa?(c.index?pad(c.index):'–'):'P'+c.finish
+   const mark=aa?(classic?'经典组':c.score.toFixed(1)):'P'+c.grid
+   const model=c.name==='DeepSeek'?'DeepSeek V4.1 Flash':c.model
+   const note='<time>'+c.release+'</time> · '+c.team+'<b> · #'+c.number+'</b>'
+   const units=classic?'经典展示组':aa?'片中综合分 '+mark:'发车位 '+mark
+   const description=c.model+' 专属极慢镜'
+   return '<button class="row" data-id="'+c.id+'" aria-label="'+c.model+' '+c.config+'，'+units+'，回看'+description+'" title="'+c.model+' '+c.config+' · '+seconds(c.seek)+'"><span class="place">'+pos+'</span><img alt="" src="'+c.img+'"><span class="name">'+model+'<small>'+note+'</small></span><span class="result'+(classic?' text':'')+'"><span class="val">'+mark+'</span><span class="play"><svg viewBox="0 0 16 18"><use href="#play"/></svg>回看</span></span></button>'
+ }).join('')
+ show(selected)
+}
+grid.addEventListener('click',e=>{
+ const row=e.target.closest('.row')
+ if(!row)return
+ const c=cars[+row.dataset.id]
+ show(c);go(c.seek)
+ const rect=film.getBoundingClientRect()
+ if(rect.bottom>window.innerHeight || rect.top<0)film.scrollIntoView({block:'start',behavior:'instant'})
+})
+byId('watchIntro').addEventListener('click',()=>go(selected.seek))
+byId('watchDuel').addEventListener('click',()=>go(selected.challenge))
+for(const b of document.querySelectorAll('[data-sort]'))b.addEventListener('click',()=>table(b.dataset.sort))
+for(const b of document.querySelectorAll('[data-jump]'))b.addEventListener('click',()=>{
+ show(cars.find(c=>c.number===b.dataset.bib)||hero)
+ go(+b.dataset.jump)
+ const r=film.getBoundingClientRect()
+ if(b.dataset.first&&(r.bottom>innerHeight||r.top<0))film.scrollIntoView({block:'start',behavior:'instant'})
+})
+for(const a of document.querySelectorAll('[data-external]'))a.addEventListener('click',()=>film.pause())
+byId('explain').addEventListener('click',e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ nodes.notes.open=true
+ const viewer=document.querySelector('.viewer')
+ const inset=getComputedStyle(viewer).position==='sticky'?viewer.offsetHeight:0
+ nodes.notes.style.scrollMarginTop=inset+'px'
+ nodes.notes.scrollIntoView({block:'start',behavior:'instant'})
+ nodes.notes.querySelector('summary').focus({preventScroll:true})
+})
+launch.addEventListener('click',()=>go(0))
+function stopFollowing(){
+ if(callback&&film.cancelVideoFrameCallback)film.cancelVideoFrameCallback(callback)
+ callback=0
+}
+function follow(now,info){
+ callback=0
+ if(film.paused||film.ended||film.seeking||!transport.hidden)return
+ tick(info.mediaTime)
+ requestNext()
+}
+function requestNext(){
+ if(film.requestVideoFrameCallback&&!callback&&!film.paused&&!film.ended&&!film.seeking)callback=film.requestVideoFrameCallback(follow)
+}
+film.addEventListener('play',()=>{if(!film.paused)closeInspect();requestNext()})
+film.addEventListener('pause',stopFollowing)
+film.addEventListener('seeking',stopFollowing)
+film.addEventListener('seeked',requestNext)
+for (const e of ['loadedmetadata','seeked','timeupdate','ended','pause'])film.addEventListener(e,()=>{if(!('requestVideoFrameCallback' in film)||film.paused||film.ended||e==='seeked')tick()})
+table('index');tick(0)
+film.addEventListener('loadedmetadata',seekHash,{once:true})
+window.addEventListener('hashchange',seekHash)
+if(film.readyState>=1)seekHash()
+</script>
+</body></html>

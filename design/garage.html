@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080f12">
+<title>围场车库　NEURAL GRAND PRIX</title>
+<style>
+@font-face{font-family:Pit;src:url('@@race@@') format('woff2');font-style:italic;font-weight:800;font-display:swap}
+@font-face{font-family:Num;src:url('@@num@@') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cab;src:url('@@body@@') format('woff2');font-weight:700;font-display:swap}
+:root{--bg:#080f12;--mint:#5bffd2;--paper:#eef6f6;--low:#99abb1;--line:#243338;--sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--pit:italic 800 1rem/1 Pit,Impact,sans-serif;--num:600 1rem/1 Num,monospace;--tint:#64ffda;--edge:clamp(20px,2vw,40px);color-scheme:dark}
+*{box-sizing:border-box}
+html,body,figure,p,h1,h2,button,fieldset{margin:0;padding:0}
+html{color:var(--paper);background:var(--bg);font:15px/1.4 var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:grid;place-items:center;padding:0 max(env(safe-area-inset-right),2.6vw) max(11px,env(safe-area-inset-bottom)) max(env(safe-area-inset-left),2.6vw)}
+main{width:min(100%,1900px);min-width:0}
+[hidden]{display:none!important}
+button,select{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:4px;color:inherit;background:transparent;font:600 14px/1.24 var(--sans);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;white-space:nowrap;transition:background .14s,color .14s}
+button:disabled{cursor:default;opacity:.43}
+button:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,.identity,.logo,.tools,.caption,.switch,.locator,.lens,.marks,.buttons,.transport,.left,.row,.foot,.help,.word,.carline,.mode,.carname,.detail,.stamp{display:flex;align-items:center}
+header,.caption,.locator,.row,.foot,.detail{justify-content:space-between}
+header{height:clamp(60px,7svh,78px)}
+.identity{gap:18px}.logo{gap:10px;white-space:nowrap}.logo svg{width:42px;height:30px;color:var(--mint);stroke:none}.logo strong{font:var(--pit);font-size:26px}.logo strong i{color:var(--mint)}
+h1{font-size:17px;font-weight:650;letter-spacing:1.3px;border-left:1px solid #405055;padding-left:18px;white-space:nowrap}
+.tools{gap:5px}.tools button{min-width:36px;height:36px;font-size:13px;color:#d9e6e7;padding:0 11px}.tools svg{color:var(--mint)}
+.tools #save{margin-left:6px;color:var(--mint);border:1px solid #2e675e;padding:0 13px}
+#rotating[aria-pressed=true]{background:#13332d;color:var(--mint)}
+#rotating[aria-pressed=true] .go,#rotating[aria-pressed=false] .stop,body.full .enter,body:not(.full) .leave{display:none}
+#full{margin-left:5px}
+figure{isolation:isolate;position:relative;overflow:hidden;width:100%;height:clamp(380px,min(48vw,100svh - 292px),920px);background:#161f25}
+.full figure{height:calc(100dvh - 130px)}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab;overscroll-behavior:contain}
+canvas:active{cursor:grabbing}
+.caption,.locator{position:absolute;left:var(--edge);right:var(--edge);pointer-events:none}
+.caption{top:var(--edge);align-items:flex-start}.caption button,.locator button,.locator input,.lens{pointer-events:auto}
+.left{gap:13px;text-shadow:0 2px 10px #02070c5c;pointer-events:none;max-width:calc(100% - 160px);align-items:flex-start}
+#raceNum{font:var(--pit);font-size:clamp(58px,5.6vw,96px);line-height:.91;color:var(--tint)}
+h2{font:var(--pit);font-size:clamp(30px,2.8vw,49px);letter-spacing:.01em;text-transform:uppercase;white-space:nowrap}
+.word{gap:12px;align-items:baseline;margin-top:4px}
+#era{font-size:13px;color:#ccdadc;font-weight:540;letter-spacing:.6px}
+#parent{font:var(--num);font-size:14px;letter-spacing:.03em;white-space:nowrap}
+.switch{user-select:none;gap:14px}
+.switch button,.magnify button{box-shadow:inset 0 0 0 1px #a1b2bb30;color:#ecf3f4;background:#040e148c;min-width:36px;height:36px}
+.switch span,.stamp{font:var(--num);font-size:14px;font-variant-numeric:tabular-nums}
+#total{color:#9cabb2}#index{color:white}
+.magnify{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;background:#06101894;border-radius:5px;overflow:hidden}
+.magnify button{border-radius:0;background:none;box-shadow:none;min-width:36px;height:37px}
+.magnify button:last-child{border-top:1px solid #cadcdf29}
+.locator{bottom:18px;gap:12px;text-shadow:0 2px 6px #101820;font-size:13px;color:#c6d3d6}
+.lens{border-radius:5px;padding:3px;gap:2px;background:#061118ba;border:1px solid #66879152}
+.lens button{height:31px;min-width:56px;font-size:13px;padding-inline:10px;color:#d9e6e7}
+.lens button[aria-pressed=true]{background:#29413f;color:var(--mint)}
+.stamp{gap:9px;font-size:13px;color:#d4e4e5}
+.spacer{height:13px;width:1px;background:#a7bcc069}
+#hub{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);padding:0 16px;height:38px;background:var(--mint);color:#06271e;box-shadow:0 3px 18px #04080b54;font-weight:650}
+#hub svg{width:19px;height:19px}
+#toast{pointer-events:none;position:absolute;top:var(--edge);left:50%;transform:translateX(-50%);font-weight:550;font-size:14px;white-space:nowrap;padding:9px 14px;color:var(--mint);background:#0b171dee;border:1px solid #406060;border-radius:5px}
+#loading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:25px;font-size:14px;background:#111c22e8;pointer-events:none}
+#loading img{margin:0 auto 12px;max-width:min(340px,68vw);opacity:.8}#loading span{color:#c5d8dc}
+#loading.error{background:#111c22;inset:80px 0 65px;font-size:14px}
+.row{min-height:68px;gap:15px;border-bottom:1px solid var(--line)}
+.marks{gap:4px;flex-shrink:0}.marks button{height:36px;padding:0 12px;gap:8px;color:#ccd8db}
+kbd{display:inline-grid;place-content:center;height:19px;min-width:19px;border:1px solid #425359;border-radius:3px;color:#99acb0;font:var(--num);font-size:12px;padding:0 3px;box-shadow:none}
+.marks [aria-pressed=true]{background:#12332d;color:var(--mint)}.marks [aria-pressed=true] kbd{border-color:#42877d;color:inherit}
+.detail{gap:10px;justify-content:flex-end;min-width:0}
+#detail{color:#acbfc4;font-size:14px;text-align:right;text-wrap:pretty}
+#rail{display:grid;grid-template-columns:repeat(13,minmax(96px,1fr));padding:14px 0 8px;gap:6px;max-width:100%;overflow-x:auto;scrollbar-color:#415758 transparent;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-snap-type:x proximity}
+.choice{position:relative;display:grid;align-content:space-between;justify-content:stretch;gap:4px;width:100%;padding:7px 6px 11px;background:#0f191d;scroll-snap-align:center;border-radius:3px}
+.choice img{display:block;margin:0 auto;width:100%;height:auto;object-fit:contain;aspect-ratio:3.84;pointer-events:none;margin-bottom:3px}
+.choice::after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--ink);opacity:0}
+.choice[aria-pressed=true]{background:#1b2a2e}.choice[aria-pressed=true]::after{opacity:1}
+.choice:focus-visible{outline-offset:-2px}.carline{gap:6px;white-space:nowrap;justify-content:center}
+.carline b{font:var(--pit);font-size:21px;color:var(--ink)}
+.carline span{font:700 14px/1 Cab,var(--sans);color:#d0dcde}
+.foot{gap:14px;min-height:32px;margin-top:5px;font-size:12px;color:#91a4a9}.help{gap:16px}.help span{display:inline-flex;align-items:center;gap:6px}.help kbd{font-size:11px;height:17px;min-width:17px}
+#note{color:#b0c0c2;letter-spacing:.15px}#note b{color:var(--mint);font-weight:500}
+.full #rail,.full .foot{display:none}
+body.clean header,body.clean .caption,body.clean .locator,body.clean .row,body.clean .foot,body.clean #rail,body.clean .magnify,body.clean #hub{display:none}
+body.clean{padding:0}body.clean main{max-width:none;width:100%}body.clean figure{height:100dvh}
+@media(hover:hover){button:enabled:hover{background:#274047;color:white}.choice:enabled:hover::after{opacity:.74}.tools #save:hover{background:#18463d}#hub:enabled:hover{background:#afffe9}}
+@media(max-width:1400px){#rail{grid-template-columns:repeat(13,minmax(88px,1fr));gap:5px}.carline{gap:5px}.carline span{font-size:13px}.carline b{font-size:19px}.choice{padding:8px 5px 10px}.marks button{padding-inline:10px}}
+@media(max-width:1180px){#rail{grid-template-columns:repeat(13,minmax(103px,1fr))}.help span:last-child{display:none}.marks{gap:2px}.marks button{padding-inline:8px}.row{gap:9px}#detail{font-size:13px}.foot{font-size:11px}}
+@media(max-width:1000px){.tools button{padding:0 7px}.tools button span:not(.keep){display:none}.help span:nth-last-child(2){display:none}.row{align-items:flex-start;flex-direction:column;gap:10px;padding:12px 0}.marks{justify-content:flex-start;gap:9px}.marks button{padding-inline:14px}#detail{text-align:left}.help{gap:8px}.stamp .hide,#readout{display:none}.full .row{gap:6px}.full figure{height:calc(100dvh - 164px)}}
+@media(max-width:850px){:root{--edge:16px}.logo svg{width:35px}.logo strong{font-size:22px}.logo{gap:6px}h1{font-size:16px;padding-left:12px}.identity{gap:12px}.tools{gap:2px}.help{display:none}.foot{font-size:12px}figure{height:clamp(360px,56vw,480px)}.marks{gap:4px;justify-content:space-between;width:100%}.marks button{padding-inline:11px}#rail{padding-top:12px}.switch{gap:8px}.switch button{min-width:33px;height:34px}.left{gap:10px}.stamp{font-size:12px}.magnify button{min-width:33px;height:33px}.lens button{font-size:12px;min-width:50px}.locator{bottom:14px}#hub{bottom:14px;height:36px;padding:0 12px;font-size:13px}}
+@media(max-width:680px){.tools #save{padding:0 8px}.tools button{min-width:32px}.tools #full{margin-left:0}.tools .keep,.tools button span.keep{display:none}.marks kbd{display:none}.marks button{padding-inline:14px}.left{max-width:calc(100% - 107px)}.switch .count{display:none}#raceNum{font-size:48px}h2{font-size:25px}.word{gap:8px;margin-top:4px}#parent,#era{font-size:11px}.logo svg{width:28px}#detail{font-size:13px}.stamp{margin-left:auto}.mode{display:none!important}#hub{left:auto;right:var(--edge);transform:none}figure[data-macro] .stamp{display:none}}
+@media(max-width:540px){body{display:block;padding-inline:0}.identity h1{font-size:14px;letter-spacing:0;border:0;padding:0}.identity{gap:6px}.logo strong{font-size:18px}.logo{gap:5px}.tools #save{margin-left:1px}.tools button{min-width:31px;padding:0 6px}.tools svg{width:17px;height:17px}.row,header,.foot{margin-inline:13px}header{height:55px}figure{height:clamp(302px,83vw,412px)}.magnify{top:auto;bottom:66px;display:none}.marks{gap:0}.marks button{font-size:13px;padding-inline:10px;height:33px}.row{padding:11px 0;gap:9px}.left{gap:8px}.word{gap:7px}.foot{line-height:1.7;font-size:11px}#rail{padding-inline:13px;grid-template-columns:repeat(13,94px);scroll-padding-inline:13px}.switch{gap:6px}.switch button{min-width:31px;height:33px}.switch svg{width:16px}.lens button{padding:0 7px;min-width:43px;height:29px}.lens{padding:2px}.stamp{font-size:11px;gap:5px}#hub{height:35px}.caption{top:15px}.full figure{height:calc(100dvh - 151px)}.locator{gap:5px}}
+@media(max-width:440px){:root{--edge:12px}.identity{gap:4px}.logo svg{width:24px}.logo strong{font-size:17px}.tools button{min-width:30px;padding:0 5px;height:32px}.tools #save{padding:0 6px}.identity h1{font-size:13px}.marks button{padding-inline:7px}h2{font-size:22px}#raceNum{font-size:44px}.lens button{font-size:11px;min-width:42px}.row,header,.foot{margin-inline:11px}#hub{padding:0 9px;gap:4px;font-size:12px}#hub svg{width:17px}}
+@media(max-width:385px){.logo strong{display:none}.logo svg{width:34px}.identity h1{font-size:15px}.marks button{padding-inline:6px}.switch{gap:3px}h2{font-size:20px}.left{max-width:calc(100% - 74px)}#raceNum{font-size:39px}.word{margin-top:3px}.lens{gap:0}.lens button{padding-inline:6px;min-width:38px}.stamp{font-size:10px}.tools{gap:1px}}
+@media(max-height:540px) and (orientation:landscape){:root{--edge:12px}body{display:block;padding-inline:9px}header{height:43px}h1{font-size:13px}.logo svg{width:28px}.logo strong{font-size:18px}.tools button{height:32px}.row,.full .row{padding:6px 0;min-height:46px;gap:0}.detail,.count,.foot{display:none}.marks{width:100%;justify-content:space-between}.marks button{padding-inline:10px;height:32px}.marks kbd{display:none}figure,.full figure{height:calc(100svh - 94px);min-height:210px}.caption{top:11px}#raceNum{font-size:38px}h2{font-size:20px}.word{margin-top:3px}#era,#parent{font-size:10px}#rail{padding:5px 0}.locator,#hub{bottom:10px}.locator{gap:6px}.magnify button{height:30px;min-width:30px}.lens,.stamp{font-size:11px}.lens button{font-size:11px;height:24px;min-width:40px}.switch button{min-width:31px;height:31px}.caption{align-items:flex-start}}
+.tools #lights[aria-pressed=true]{background:#11332d;color:var(--mint)}
+figure::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 40% 32% at 5% 0,#030c14a8,transparent),radial-gradient(ellipse 31% 29% at 95% 1%,#09131a78,transparent),linear-gradient(0deg,#010b154a 0,transparent 16%);opacity:0;transition:opacity .25s ease}
+figure:is([data-slot="2"],[data-slot="3"],[data-slot="4"],[data-slot="5"],[data-focus])::after{opacity:1}
+body.clean figure::after{display:none}
+.caption,.locator,.magnify,#hub,#toast,#loading{z-index:1}
+#raceNum,h2,#parent,#era{text-shadow:0 1px 3px #01081099,0 2px 14px #01081050}
+@media(max-width:540px) and (orientation:portrait) and (min-height:640px){
+  figure{height:max(344px,min(111vw,100svh - 281px))}
+  .marks button{height:38px}
+  .row{padding:14px 0 12px;gap:11px}
+  #rail{padding-top:13px;grid-template-columns:repeat(13,105px);gap:6px}
+  .choice{padding:10px 6px 12px}
+  .carline b{font-size:21px}
+  .carline span{font-size:14px}
+  .tools button{height:36px}
+  .foot{margin-top:0}
+}
+@media(max-width:540px) and (orientation:portrait) and (min-height:752px){
+  figure{height:clamp(369px,calc(100svh - 370px),116vw)}
+  #rail{grid-template-columns:repeat(7,minmax(96px,25.5vw));grid-template-rows:repeat(2,1fr);grid-auto-flow:column;row-gap:6px}
+  .choice:last-child{grid-row:span 2;align-content:center;background:linear-gradient(#14312e,#111f22)}
+  .choice:last-child img{margin-bottom:10px}
+  .choice:last-child .carline{flex-direction:column;gap:1px}
+  .choice:last-child .carline b{font-size:32px}
+}
+@media(max-width:540px) and (max-height:615px) and (orientation:portrait){figure{height:282px}.foot{min-height:22px;margin-top:0}.choice{padding:6px 5px 9px}}
+@media(max-width:740px){#toast{top:72px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main>
+<header>
+  <div class="identity"><div class="logo">@@LOGO@@</div><h1>围场车库</h1></div>
+  <div class="tools">
+    <button id="home" title="复位（0）" aria-label="恢复默认机位"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 .9 7"/></svg><span>复位</span></button>
+    <button id="rotating" title="自动旋转（R）" aria-label="自动旋转" aria-pressed="false"><svg class="go" viewBox="0 0 24 24"><path d="M12 18c-5.5 0-10-2-10-5s4.5-5 10-5 10 2 10 5c0 1.8-1.5 3.1-4 4"/><path d="m8 15 4 3-4 3M12 3v9"/></svg><svg class="stop" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="3"/></svg><span>自动旋转</span></button>
+    <button id="lights" title="切换棚灯和夜场灯（L）" aria-label="切换灯光" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg><span>灯光</span></button>
+    <button id="save" title="保存当前机位的高清无字照片（P）" aria-label="拍照保存"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2z"/><circle cx="12" cy="13" r="4"/></svg><span class="keep">拍照</span></button>
+    <button id="full" title="全屏（F）" aria-label="全屏"><svg class="enter" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg><svg class="leave" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6m-6 12v-6h6m-12 6v-6H3"/></svg></button>
+  </div>
+</header>
+<figure>
+  <canvas tabindex="0" aria-label="拖动转动赛车，滚轮缩放，双击零件拉近，按 0 复位"></canvas>
+  <div class="caption">
+    <div class="left"><span id="raceNum">63</span><div><h2 id="name">GPT-6.3 Astra</h2><div class="word"><span id="parent">OpenAI</span><span class="spacer"></span><span id="era">未来方程式</span></div></div></div>
+    <div class="switch"><button id="previous" aria-label="上一辆" title="上一辆（A）"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button><span class="count"><span id="index">13</span><span id="total"> / 13</span></span><button id="next" aria-label="下一辆" title="下一辆（D）"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="magnify"><button id="plus" title="拉近（+）" aria-label="拉近"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="minus" title="拉远（−）" aria-label="拉远"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+  <div class="locator">
+    <div class="lens" aria-label="镜头焦距"><button data-mm="35" title="35 毫米 · 广角">35 mm</button><button data-mm="58" title="58 毫米 · 标准">58 mm</button><button data-mm="110" title="110 毫米 · 长焦">110 mm</button></div>
+    <div class="stamp"><span id="readout">左前侧</span><span class="spacer hide"></span><span id="yaw">45°</span><span class="spacer"></span><span id="zoom">1.0 ×</span></div>
+  </div>
+  <button id="hub" hidden aria-label="移开或装回左前轮"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4"/><path d="M5.2 5.2 9 9m6-6-1 5m5 10-4-3M9 21l1-5"/></svg><span>装回前轮</span></button>
+  <div id="loading"><img alt="" hidden><span>正在准备赛车</span></div>
+  <div id="toast" role="status" hidden></div>
+</figure>
+<div class="row">
+  <div class="marks" role="group" aria-label="机位">
+    <button data-slot="0" aria-pressed="true"><kbd>1</kbd>整车</button>
+    <button data-slot="1"><kbd>2</kbd>侧面</button>
+    <button data-slot="2"><kbd>3</kbd>前悬挂</button>
+    <button data-slot="3"><kbd>4</kbd>制动器</button>
+    <button data-slot="4"><kbd>5</kbd>座舱</button>
+    <button data-slot="5"><kbd>6</kbd>车尾</button>
+    <button data-slot="6"><kbd>7</kbd>俯视</button>
+  </div>
+  <div class="detail"><p id="detail"></p></div>
+</div>
+<nav id="rail" aria-label="十三辆赛车"></nav>
+<div class="foot">
+  <p id="note"><b>拖动</b> 旋转　滚轮缩放　双击细看　右键平移</p>
+  <div class="help"><span><kbd>A</kbd><kbd>D</kbd>换车</span><span><kbd>R</kbd>旋转</span><span><kbd>P</kbd>拍照</span><span><kbd>H</kbd>净画面</span><span><kbd>F</kbd>全屏</span></div>
+</div>
+</main>
+@@DATA@@
+<script>
+const grid=@@CARS@@;
+@@CODE@@
+</script>
+</body>
+</html>

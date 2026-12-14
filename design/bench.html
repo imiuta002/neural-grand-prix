@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1012">
+<title>AI 大奖赛 · 05 号拆解台</title>
+<style>
+@@BASE@@
+:root{--mint:#ffc46b;--mid:#b8bcc0;--tint:#302618;--bg:#0d1012;--line:#32383b}
+body{background:var(--bg)}
+.views button[aria-pressed=true] kbd{border-color:#8a6b34}
+.views button:first-child{padding-left:16px}
+.controls,.toggle,.unit,.readout{display:flex;align-items:center}
+.controls{gap:11px}.toggle{padding:0 15px;height:36px;gap:8px;letter-spacing:.25px;border:1px solid var(--line);color:var(--mid);border-radius:4px;font-weight:550}
+.toggle[aria-pressed=true]{background:var(--tint);border-color:#654820;color:var(--mint)}.toggle svg{width:17px;height:17px}.ctrlText{font-size:13px}
+.unit{gap:12px}.unit i{color:var(--mint);font:italic 800 26px/1 Pit}.unit strong{font:italic 800 24px/1 Pit;letter-spacing:.4px}.unit b{font:600 12px/1 var(--mono);padding:4px 7px;border-radius:2px;background:#252d30;color:#c7d1d2}
+.stageX{touch-action:none;user-select:none;cursor:grab;outline:none}.stageX.drag{cursor:grabbing}.stageX.zoom{cursor:crosshair}
+.stageX:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+#drawing,#glass{position:absolute;inset:0;pointer-events:none}
+#drawing svg text[style*="CN"]{font-family:"PingFang SC","Microsoft YaHei",sans-serif!important}
+#glass{inset:auto;display:block;width:var(--diam);height:var(--diam);border-radius:50%;outline:2px solid var(--mint);box-shadow:0 0 0 4px #10182066,0 4px 18px #01050955}
+#play{color:#221706}
+.readout{gap:14px;min-width:0;justify-content:center;font-size:14px;color:#c1cbce}.readout strong{font-weight:650;letter-spacing:.5px;color:var(--paper);white-space:nowrap}
+.readout i{display:block;border-left:1px solid #516067;height:16px}.readout span{text-wrap:balance}
+.rail .dot{box-shadow:0 0 0 2px #100b0766}.rail mark{height:10px;top:calc(50% - 5px);background:#c2c9c8;opacity:.8}.rail mark:last-of-type{background:var(--paper)}
+.tool[aria-pressed=true]{color:var(--mint)}
+@media(hover:hover){.views button:hover,.tool:not(:disabled):hover,.speeds button:hover,.toggle:hover{color:var(--mint);background:var(--tint)}#play:hover{background:#ffe4a9}}
+@media(max-width:1120px){.readout{gap:9px;font-size:13px}.views button{padding-inline:10px}.toggle{padding-inline:11px}}
+@media(max-width:980px){.readout span,.readout i{display:none}.views button:first-child{padding-left:9px}.views button{padding-inline:8px}.unit b{display:none}}
+@media(max-width:780px){.film{position:relative}header{position:relative;padding-bottom:50px}.controls{position:absolute;bottom:0;left:0;right:0;justify-content:flex-start}.controls .toggle{font-size:12px;gap:6px;height:35px;padding-inline:11px}
+.unit{position:absolute;top:74px;right:0;gap:8px;min-height:45px}.unit strong{font-size:18px}.unit i{font-size:24px}.row{justify-content:flex-start}.views{width:100%;justify-content:space-between}.views button,.views button:first-child{padding-inline:8px}
+#serial{display:none}.readout{order:1;flex:100%;justify-content:flex-start;line-height:1.55;gap:11px;min-height:44px;align-items:center;border-top:1px solid var(--line);padding-top:13px;font-size:13px}.readout span,.readout i{display:block}.readout span{font-size:12px}
+.mobile{margin-top:12px}.timebar{height:44px}.controls{gap:7px}.ctrlText{font-size:12px}.toggle svg{width:15px;height:15px}}
+@media(max-width:560px){.unit{top:68px}.views button,.views button:first-child{padding-inline:6px}.mobile{line-height:1.75}.readout span{text-wrap:pretty}.readout{gap:8px}.readout i{height:27px}.controls .toggle{padding-inline:9px}}
+@media(max-width:380px){.views button,.views button:first-child{padding-inline:5px;font-size:12px}.unit i{font-size:20px}.unit strong{font-size:17px}.controls .toggle{padding-inline:7px}.ctrlText{font-size:11px}}
+@media(max-width:350px){.views button,.views button:first-child{padding-inline:3px}.controls .toggle{padding-inline:6px;font-size:12px}.controls{gap:5px}.toggle svg{width:14px;height:14px}.toggle .small{display:none}}
+@media(max-height:580px) and (orientation:landscape){
+header{display:flex;padding:0;min-height:0;height:0;border:none;z-index:2}.controls{position:absolute;inset:2px 0 auto auto;gap:6px}.controls .toggle{width:30px;height:30px;font-size:0;gap:0;padding:0}.toggle svg{width:15px;height:15px}.controls .toggle span,.controls .toggle .small,.unit,.identity,.readout{display:none}.views{width:auto}.row{justify-content:flex-start;min-height:36px}.views button,.views button:first-child{padding-inline:7px}.timebar{height:21px}#serial{display:none}}
+#inspect3d{color:#69f4d4;border-color:#245650;background:#102c2a}#inspect3d .label{font-size:13px}
+#inspect3d:hover{background:#184239}
+#orbitLayer{display:none;background:#080f12;border:none;padding:0;position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden}
+#orbitLayer[open]{display:block}#orbitLayer::backdrop{background:#080f12}
+#viewer{width:100%;height:100%;border:none;display:block}
+body:has(#orbitLayer[open]){overflow:hidden}
+@media(max-width:900px){#inspect3d .wide-label{display:none}}
+@media(max-width:568px){.controls #inspect3d{padding-inline:9px}#inspect3d .label{font-size:12px}.controls #lens .small{display:none}}
+@media(max-width:435px){.controls #lens .ctrlText,.controls #notes span{display:none}.controls #notes,.controls #lens{min-width:35px}.controls #inspect3d .wide-label{display:inline}}
+@media(max-width:360px){.controls #inspect3d .wide-label{display:none}.controls #inspect3d{gap:4px}.controls{gap:7px}}
+@media(max-height:580px) and (orientation:landscape){.controls #inspect3d{padding:0}.controls #notes,.controls #lens{min-width:30px}}
+</style>
+</head>
+<body>
+<main id="suite"><div class="film">
+<header>
+<div class="identity"><div class="logo">@@IDENTITY@@</div><h1>05 号拆解台</h1></div>
+<div class="controls">
+<button class="toggle" id="inspect3d" aria-label="打开 3D 检视" title="3D 检视与制动演示（D）"><svg viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M8 4.5l9 5"/></svg><span class="label">3D<span class="wide-label"> 检视</span></span></button>
+<button class="toggle" id="notes" aria-label="部件标注" aria-pressed="true" title="开关标注（A）"><svg viewBox="0 0 24 24"><path d="M3 5h13M3 9h9m9 11-7-7H6"/><circle cx="20" cy="19" r="2.5"/></svg><span>部件标注</span></button>
+<button class="toggle" id="lens" aria-label="局部放大镜" aria-pressed="false" title="开关放大镜（Z）"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg><span>放大镜</span><span class="ctrlText small">2.5×</span></button>
+</div>
+</header>
+<div class="row">
+<nav class="views" aria-label="拆解阶段">
+<button data-f="1" data-k="1" aria-pressed="true"><kbd>1</kbd>整轮</button>
+<button data-f="78" data-k="2" aria-pressed="false"><kbd>2</kbd>锁母</button>
+<button data-f="153" data-k="3" aria-pressed="false"><kbd>3</kbd>分解图</button>
+<button data-f="225" data-k="4" aria-pressed="false"><kbd>4</kbd>制动盘</button>
+<button data-f="265" data-k="5" aria-pressed="false"><kbd>5</kbd>卡钳</button>
+<button data-f="320" data-k="6" aria-pressed="false"><kbd>6</kbd>回装</button>
+</nav>
+<div class="unit"><i>05</i><strong>GPT-5</strong><b>LF</b><div class="info"><span id="serial">F001</span></div></div>
+</div>
+<section class="stageX" id="screen" data-cam="0" aria-label="拖动查看左前轮的分解和回装，单击画面播放或暂停" tabindex="0">
+<video playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="05 号赛车左前轮组" src="@@VIDEO@@"></video>
+<div id="drawing"></div>
+<canvas id="glass" width="640" height="640" hidden></canvas>
+<div id="error" role="alert" hidden>浏览器无法播放内嵌视频。<br>请直接打开《AI大奖赛·前轮拆解4K.mp4》。</div>
+</section>
+<div class="timebar">
+<span class="clock" id="time">00:00.000</span>
+<div class="rail"><div class="base"></div><div class="line"></div><mark style="--pos:20.5882%"></mark><mark style="--pos:40.6417%"></mark><mark style="--pos:59.8930%"></mark><mark style="--pos:70.5882%"></mark><mark style="--pos:85.2941%"></mark><div class="dot"></div>
+<input type="range" min="1" max="375" step="1" value="1" id="seek" aria-label="按帧查看拆解" aria-valuetext="第 1 帧"></div>
+<span class="total">00:15.625</span>
+</div>
+<div class="transport">
+<div class="cluster">@@PLAY@@</div>
+<div class="readout"><strong id="part">左前轮组</strong><i></i><span id="caption">十辐轮圈后方是红色卡钳和通风制动盘。</span></div>
+<div class="cluster">
+<div class="speeds" role="group" aria-label="播放速度">
+<button data-rate=".25" aria-pressed="false">0.25×</button>
+<button data-rate=".5" aria-pressed="false">0.5×</button>
+<button data-rate="1" aria-pressed="true">1×</button>
+</div>
+@@AUDIO@@
+</div>
+</div>
+<p class="mobile">左右拖动画面查看拆解。打开放大镜后，在画面上滑动查看细节。</p>
+<footer>
+<span>部件间距为展示效果做了调整　·　24 帧 / 秒</span>
+<div class="key"><kbd>1–6</kbd><span>选部件</span><kbd>D</kbd><span>3D 检视</span><kbd>A</kbd><span>标注</span><kbd>Z</kbd><span>放大镜</span><kbd>←</kbd><kbd>→</kbd><span>逐帧</span><kbd>空格</kbd><span>播放</span></div>
+</footer>
+</div>
+<dialog id="orbitLayer" aria-label="05 号左前轮三维检视"></dialog></main>
+<script>
+'use strict';
+(function(){
+@@DRAW@@
+const frames=@@TRACK@@
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q))
+const v=$('video'),area=$('#screen'),slider=$('#seek'),rail=$('.rail'),suite=$('#suite'),lens=$('#glass'),ink=$('#drawing')
+const ctx=lens.getContext('2d',{alpha:false})
+const button=$('#play'), marks=$$('[data-f]'),rates=$$('[data-rate]')
+const beats=[1,32,100,193,237,296]
+const labels=[
+ ['左前轮组','透过十根金色轮辐，可以看到红色卡钳和制动盘。'],
+ ['中央锁母','锁母沿轴线移开，露出轮圈中央的轴头。'],
+ ['轮组分解','轮圈向外移开，卡钳沿制动盘的径向分离。'],
+ ['通风制动盘','两片摩擦环之间留有冷却通道，盘径为 329 毫米。'],
+ ['六活塞卡钳','卡钳两侧各有三只活塞，盘转动时卡钳保持固定。'],
+ ['轮组回装','轮圈回到轴头，中央锁母复位。']]
+const pad=(n,d=2)=>String(n).padStart(d,'0')
+const tc=n=>{const t=Math.round(n*1000/24);return '00:'+pad(Math.floor(t/1000))+'.'+pad(t%1000,3)}
+const cap=f=>Math.min(frames.length,Math.max(1,Math.round(f))), at=t=>cap(1+Math.floor(t*24+.0001))
+const toggle=(b,on)=>b.setAttribute('aria-pressed',String(on))
+let frame=0, key=-1, target=0, raf=0, titles=true, magna=false, drag=null, resume=false, timeline=false
+let spot=[.5,.5]
+const anchors=[['caliper',.56,.46],['lock',.41,.55],['rim',.23,.58],['disc',.4,.37],['caliper',.56,.5],['wheel',.45,.43]]
+function center(){
+ const [part,x,y]=anchors[key],p=frames[Math.max(0,frame-1)][part]
+ spot=p[0]<.06||p[0]>.94||p[1]<.06||p[1]>.94?[x,y]:p.slice(0,2)
+}
+function magnify(){
+ if(!magna||v.readyState<2||!v.videoWidth)return
+ const w=area.clientWidth,h=area.clientHeight,diameter=Math.round(Math.max(85,Math.min(306,h*.52)))
+ const half=diameter/2
+ const x=Math.round(Math.min(w-half-4,Math.max(half+4,spot[0]*w)))
+ const y=Math.round(Math.min(h-half-4,Math.max(half+4,spot[1]*h)))
+ lens.style.setProperty('--diam',diameter+'px')
+ lens.style.left=(x-half)+'px';lens.style.top=(y-half)+'px'
+ const sw=diameter*v.videoWidth/w/2.5,sh=diameter*v.videoHeight/h/2.5
+ const dx=Math.max(0,Math.min(v.videoWidth-sw,spot[0]*v.videoWidth-sw/2)),dy=Math.max(0,Math.min(v.videoHeight-sh,spot[1]*v.videoHeight-sh/2))
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ ctx.drawImage(v,dx,dy,sw,sh,0,0,lens.width,lens.height)
+}
+function paint(n,force=false){
+ n=cap(n)
+ if(!force&&frame===n)return
+ frame=n
+ let k=0;while(k<beats.length-1&&n>=beats[k+1])k++
+ if(key!==k||force){
+   key=k
+   $('#part').textContent=labels[key][0];$('#caption').textContent=labels[key][1]
+   marks.forEach((b,i)=>toggle(b,i===key))
+ }
+ $('#serial').textContent='F'+pad(n,3)
+ $('#time').textContent=tc(v.ended&&!target?n:n-1)
+ slider.value=n
+ slider.setAttribute('aria-valuetext',labels[key][0]+'，第 '+n+' 帧')
+ rail.style.setProperty('--head',(100*(n-1)/(frames.length-1))+'%')
+ $('#prev').disabled=n===1;$('#next').disabled=n===frames.length
+ if(titles)ink.innerHTML=graphics(frames[n-1])
+ if(magna)magnify()
+}
+function stop(){
+ if(!raf)return
+ if(v.cancelVideoFrameCallback)v.cancelVideoFrameCallback(raf);else cancelAnimationFrame(raf)
+ raf=0
+}
+function follow(){
+ if(raf||v.paused||v.ended)return
+ const cb=(t,info)=>{
+    raf=0
+    if(!v.paused&&!v.seeking&&!target)paint(at(info?info.mediaTime:v.currentTime))
+    follow()
+ }
+ raf=v.requestVideoFrameCallback?v.requestVideoFrameCallback(cb):requestAnimationFrame(cb)
+}
+function hold(n){
+ v.pause();stop();target=cap(n)
+ paint(target,true)
+ if(v.readyState>0)v.currentTime=(target-1+.125)/24
+}
+function jump(n){
+ hold(n)
+ if(magna){center();magnify()}
+}
+function play(){
+ if(v.ended||frame===frames.length&&!target)hold(1)
+ v.play().catch(e=>{if(e.name!=='AbortError')$('#error').hidden=false})
+}
+function tap(){if(v.paused)play();else v.pause()}
+function mode(){
+ const active=!v.paused&&!v.ended
+ button.classList.toggle('playing',active)
+ button.setAttribute('aria-label',active?'暂停':v.ended?'重新播放':'播放')
+ if(active)follow();else stop()
+}
+function annotations(){
+ titles=!titles
+ toggle($('#notes'),titles);ink.hidden=!titles
+ if(titles)paint(frame,true)
+}
+function enlarge(){
+ magna=!magna
+ toggle($('#lens'),magna)
+ area.classList.toggle('zoom',magna)
+ lens.hidden=!magna
+ area.setAttribute('aria-label',magna?'用光标移动放大镜':'左右拖动画面查看零件')
+ if(magna){center();magnify()}
+}
+function position(e){
+ const b=area.getBoundingClientRect()
+ spot=[Math.max(0,Math.min(1,(e.clientX-b.left)/b.width)),Math.max(0,Math.min(1,(e.clientY-b.top)/b.height))]
+ magnify()
+}
+function audio(){v.muted=!v.muted;toggle($('#mute'),v.muted)}
+function loop(){v.loop=!v.loop;toggle($('#loop'),v.loop)}
+function resize(){
+ $('#full').setAttribute('aria-label',document.fullscreenElement||suite.classList.contains('cinema')?'退出全屏':'全屏')
+ magnify()
+}
+async function full(){
+ if(suite.classList.contains('cinema'))suite.classList.remove('cinema')
+ else if(document.fullscreenElement)await document.exitFullscreen()
+ else{try{await suite.requestFullscreen({navigationUI:'hide'})}catch{suite.classList.add('cinema')}}
+ resize()
+}
+v.addEventListener('play',mode);v.addEventListener('playing',follow);v.addEventListener('pause',mode)
+v.addEventListener('error',()=>{$('#error').hidden=false})
+v.addEventListener('ended',()=>{target=0;mode();paint(frames.length,true)})
+v.addEventListener('loadedmetadata',()=>{if(target)hold(target)})
+v.addEventListener('loadeddata',magnify)
+v.addEventListener('seeked',()=>{
+ if(v.seeking)return
+ const n=at(v.currentTime)
+ if(target&&n!==target)return
+ target=0;paint(n,true);follow()
+})
+area.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return
+ area.setPointerCapture(e.pointerId)
+ if(magna){position(e);return}
+ drag={x:e.clientX,y:e.clientY,f:frame,playing:!v.paused,moved:false}
+ area.classList.add('drag')
+})
+area.addEventListener('pointermove',e=>{
+ if(!e.isPrimary)return
+ if(magna){position(e);return}
+ if(!drag)return
+ const dx=e.clientX-drag.x
+ if(!drag.moved&&Math.abs(dx)<4)return
+ drag.moved=true
+ const n=cap(drag.f+dx/area.clientWidth*(frames.length-1))
+ if(n!==frame)hold(n)
+})
+function release(e){
+ if(!drag)return
+ const click=!drag.moved&&e.type==='pointerup'
+ area.classList.remove('drag');drag=null
+ if(click)tap()
+}
+area.addEventListener('pointerup',release)
+area.addEventListener('pointercancel',release)
+area.addEventListener('lostpointercapture',release)
+slider.addEventListener('pointerdown',e=>{timeline=true;resume=!v.paused;v.pause();slider.setPointerCapture(e.pointerId)})
+slider.addEventListener('input',()=>hold(+slider.value))
+function finish(){if(timeline){timeline=false;if(resume){resume=false;play()}}}
+window.addEventListener('pointerup',finish)
+window.addEventListener('pointercancel',finish)
+for(const b of marks)b.addEventListener('click',()=>jump(+b.dataset.f))
+for(const b of rates)b.addEventListener('click',()=>{v.playbackRate=Number(b.dataset.rate);rates.forEach(z=>toggle(z,z===b))})
+for(const [id,fn] of Object.entries({play:tap,prev:()=>hold(frame-1),next:()=>hold(frame+1),notes:annotations,lens:enlarge,full,loop,mute:audio})){
+ $('#'+id).addEventListener('click',fn)
+}
+window.addEventListener('resize',resize)
+document.addEventListener('fullscreenchange',resize)
+const popup=$('#orbitLayer')
+let resumeAfterModel=false
+function show3D(){
+ if(popup.open)return
+ resumeAfterModel=!v.paused&&!v.ended
+ v.pause()
+ const nested=document.createElement('iframe')
+ nested.title='三维检视与制动演示'
+ nested.id='viewer'
+ nested.name='ngp-'+({1:2,3:3,4:4}[key]||0)
+ nested.addEventListener('load',()=>{if(popup.open)nested.contentWindow.focus()})
+ nested.srcdoc=new TextDecoder().decode(Uint8Array.from(atob('@@VISUAL@@'),c=>c.charCodeAt(0)))
+ popup.replaceChildren(nested)
+ popup.showModal()
+}
+popup.addEventListener('close',()=>{
+ popup.replaceChildren()
+ $('#inspect3d').focus({preventScroll:true})
+ if(resumeAfterModel)play()
+})
+window.addEventListener('message',e=>{
+ if(popup.open&&e.source===$('#viewer')?.contentWindow&&e.data==='ngp-return')popup.close()
+})
+$('#inspect3d').addEventListener('click',show3D)
+window.addEventListener('keydown',e=>{
+ if(popup.open)return
+ if(e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return
+ const k=e.key.toLowerCase()
+ if(e.repeat&&k!=='arrowleft'&&k!=='arrowright')return
+ if(/^[1-6]$/.test(k))jump(+marks[+k-1].dataset.f)
+ else if(k===' '||k==='enter'&&e.target===area)tap()
+ else if(k==='arrowleft'||k==='arrowright')hold(frame+(k==='arrowleft'?-1:1))
+ else if(k==='home')jump(1)
+ else if(k==='end')jump(frames.length)
+ else if(k==='m')audio()
+ else if(k==='a')annotations()
+ else if(k==='d')show3D()
+ else if(k==='z')enlarge()
+ else if(k==='f')full()
+ else if(k==='l')loop()
+ else if(k==='escape'&&suite.classList.contains('cinema'))full()
+ else if(k==='escape'&&magna)enlarge()
+ else return
+ e.preventDefault()
+})
+paint(1,true)
+const hash=location.hash.match(/^#frame=(\d{1,3})$/)
+if(hash)jump(+hash[1])
+if(v.error)$('#error').hidden=false
+})();
+</script></body></html>

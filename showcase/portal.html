@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080f12">
+<title>AI 大奖赛 · 互动完整版</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%230b171a'/%3E%3Cpath fill='%235bffd2' transform='translate(15 14) skewX(-15)' d='M0 0h8v8H0zM8 8h8v8H8zM0 16h8v8H0zM16 0h27v8H16zM24 8h12v8H24zM16 16h13v8H16zM8 24h14v8H8z'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="badge" viewBox="0 0 54 35"><g fill="currentColor" stroke="none" transform="translate(9 1) skewX(-15)"><path d="M0 0h8v8H0zM8 8h8v8H8zM0 16h8v8H0zM16 0h27v8H16zM24 8h12v8H24zM16 16h13v8H16zM8 24h14v8H8z"/></g></symbol>
+<symbol id="sync" viewBox="0 0 24 24"><path d="M3 11a9 9 0 0 1 15.9-5L21 8m0-5v5h-5M21 13a9 9 0 0 1-15.9 5L3 16m0 5v-5h5"/><circle cx="12" cy="12" r="2.4"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><path d="M9 9a3.1 3.1 0 0 1 6.1.4c0 2.1-3.1 2.5-3.1 4.1m0 3.3h.01"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="forward" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h17M14 5l7 7-7 7"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.9"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 5v6h6M4 10a8.6 8.6 0 1 1 1.5 7M12 7v5l3 2"/></symbol>
+</defs></svg>
+<header class="pitbar" id="bar">
+  <a class="brand" href="#director" title="AI 大奖赛 · 回到多机位导播台" aria-label="AI 大奖赛，回到导播台"><svg><use href="#badge"/></svg><strong>NEURAL <i>GRAND PRIX</i></strong></a>
+  <nav id="rooms" aria-label="互动项目">@@ROOMS@@</nav>
+  <div class="utilities">
+    <button class="hop" id="syncButton" title="按比赛时钟切换视角" aria-expanded="false" aria-controls="choices"><svg><use href="#sync"/></svg><span>同一时刻</span><svg class="tiny"><use href="#down"/></svg></button>
+    <button class="helpButton" id="helpButton" aria-label="操作指南" title="操作指南（?）"><svg><use href="#help"/></svg></button>
+  </div>
+</header>
+<main id="screens" aria-label="互动大奖赛">
+  <div id="waiting" role="status" hidden><svg><use href="#badge"/></svg><span id="waitLabel">正在准备赛道</span></div>
+  <section id="archive" aria-label="渲染库" hidden>
+    <div class="libhead">
+      <div id="filters" role="group" aria-label="渲染类别">
+        <button data-group="still">4K 剧照 <b>13</b></button><button data-group="car">赛车档案 <b>13</b></button>
+        <button data-group="print">海报与分镜 <b>05</b></button><button data-group="film">影片 <b>11</b></button>
+      </div>
+      <a id="story" href="#board"><svg><use href="#play"/></svg>有声分镜</a>
+    </div>
+    <div id="viewer" tabindex="0" aria-label="选中作品">
+      <div class="plate" id="plate">
+        <img id="still" alt="" draggable="false">
+        <video id="movie" controls playsinline preload="auto" hidden></video>
+        <div id="missing" hidden>当前格式无法在这里预览，请用下方按钮保存原片。</div>
+      </div>
+      <button class="arrow before" aria-label="上一张" title="上一项（←）"><svg><use href="#forward"/></svg></button>
+      <button class="arrow after" aria-label="下一张" title="下一项（→）"><svg><use href="#forward"/></svg></button>
+      <button class="leave" aria-label="退出全屏" hidden><svg><use href="#close"/></svg></button>
+    </div>
+    <div class="caption">
+      <div class="label"><span id="index"></span><div><h1 id="title"></h1><p id="metadata"></p></div></div>
+      <div class="actions">
+        <button id="scale" aria-label="放大两倍" aria-pressed="false" title="双击图片放大，拖动查看细节"><svg><use href="#zoom"/></svg><span>2×</span></button>
+        <button id="big" title="全屏（F）" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+        <a id="original" download title="保存原文件" aria-label="保存原文件"><svg><use href="#download"/></svg><span>保存原图</span></a>
+        <a id="into" href="#director"><span>进入导播台</span><svg><use href="#go"/></svg></a>
+      </div>
+    </div>
+    <nav id="strip" aria-label="切换作品"></nav>
+  </section>
+</main>
+<div id="choices" class="menu" hidden aria-labelledby="source">
+  <h2 id="source">按比赛时间切换</h2>
+  <p id="hint"></p>
+  <div id="targets"></div>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="guidehead"><h2 id="guideTitle">AI 大奖赛<span>操作指南</span></h2><button class="helpButton" id="dismiss" aria-label="关闭指南"><svg><use href="#close"/></svg></button></div>
+<p>点击项目进入。切换页面会暂停当前回放。用右上角的「同一时刻」可以接着看另一台摄影机拍到的画面。</p>
+<div id="directory"></div>
+<div class="extras"><a href="资源/能力数据.csv" download>模型数据 CSV</a><a href="资源/05号·轮组分解.usdz" download>轮组 USDZ</a><a href="资源/05号·轮组动画.glb" download>动画 GLB</a></div>
+<p class="credit">虚构无人方程式赛 · 2.700 km · 13 辆车<br>模拟名次与车速仅用于影片。63 号综合分 66.0 为剧情设定，榜单口径见「完整比赛」的排名依据。</p>
+</dialog>
+<script>const BOOTH=@@CONFIG@@;
+@@JS@@
+</script>
+</body></html>

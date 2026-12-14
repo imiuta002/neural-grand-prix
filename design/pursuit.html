@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070e11"><meta name="color-scheme" content="dark">
+<title>AI 大奖赛 · 穿越机计时台</title>
+<style>
+@font-face{font-family:Pit;src:url('@@race@@') format('woff2');font-style:italic;font-weight:800}
+@font-face{font-family:Numeral;src:url('@@num@@') format('woff2');font-weight:600}
+@font-face{font-family:Display;src:url('@@body@@') format('woff2');font-weight:700}
+@@CSS@@
+</style></head><body>
+<svg hidden width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="start" viewBox="0 0 24 24"><path d="M6 5q0-2.4 2.1-1.2l13 7q2 1.2 0 2.4l-13 7Q6 21.4 6 19z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1a5 5 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+ <symbol id="nosound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m-5 0 5-5"/></symbol>
+ <symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M7 5h12v12"/></symbol>
+ <symbol id="previcon" viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z"/></symbol>
+ <symbol id="finish" viewBox="0 0 24 24"><path d="M4 4v17M4 4h16v11H4"/><path d="M4 4h5.3v5.5H4zm5.3 5.5h5.4V15H9.3zm5.4-5.5H20v5.5h-5.3Z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="loops" viewBox="0 0 24 24"><path d="m14 2 4 4-4 4M4 12v-2a4 4 0 0 1 4-4h10m-8 16-4-4 4-4m10-2v2a4 4 0 0 1-4 4H6"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="m5 15 7-7 7 7"/></symbol>
+</svg>
+<div id="wrap">
+<header>
+<div class="brand"><div class="logo">@@LOGO@@</div><h1>穿越机计时台</h1></div>
+<nav class="output">
+<button id="compare" title="双机位定格（C）" aria-label="双机位定格" aria-haspopup="dialog" aria-controls="match"><svg viewBox="0 0 24 20"><path d="M1 2h9v16H1zM14 2h9v16h-9z"/></svg><span>双机位</span></button>
+<button id="save" title="保存原速高清影片，60 帧/秒"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg><span>保存高清</span></button>
+<a id="open" href="@@FILE@@" target="_blank" rel="noopener">4K 60 <span>原片</span><svg><use href="#ext"/></svg></a>
+</nav>
+</header>
+<main>
+<section class="replay" aria-label="低空追逐">
+<div class="title">
+<div class="titleleft"><h2>一镜到底</h2><span class="mark">FPV</span></div>
+<div class="stats"><span>48 <i>S</i></span><b>/</b><span>60 <i>FPS</i></span><b>/</b><span>12 <i>次超越</i></span></div>
+</div>
+<div id="deck">
+<div id="monitor">
+<video preload="auto" playsinline webkit-playsinline disablepictureinpicture disableremoteplayback src="@@VIDEO@@" aria-label="63 号从末排冲到第一的完整航拍"></video>
+<button id="glass" title="播放或暂停（空格）" aria-label="播放穿越机镜头"><span id="poster"><b><svg><use href="#start"/></svg></b>播放全程</span></button>
+<div id="error" role="alert" hidden>浏览器无法解码影片。可以在视频播放器中打开同文件夹下的《48 秒一镜到底》。</div>
+</div>
+<div class="transport">
+<div class="progress">
+<span id="time" title="分 秒 帧">00:00:00</span><div class="rail"><div id="done"></div><div id="ticks" aria-hidden="true"></div><b></b><input type="range" min="1" max="2880" value="1" step="1" id="seek" aria-label="逐帧定位"></div>
+<span id="frame" title="画面帧号">F0001</span>
+</div>
+<div class="row">
+<div class="cluster">
+<button class="icon" id="play" title="播放或暂停（空格）" aria-label="播放"><svg><use href="#start"/></svg></button>
+<button class="icon step" id="prev" title="上一帧（←）" aria-label="上一帧"><svg><use href="#previcon"/></svg></button>
+<button class="icon step" id="next" title="下一帧（→）" aria-label="下一帧"><svg><use href="#previcon"/></svg></button>
+</div>
+<nav class="places" aria-label="关键时刻">
+<button data-at="121" title="五灯熄灭　00:02">熄灯</button>
+<button data-at="1081" title="环绕拍摄 63 与 54 号　00:18">绕车</button>
+<button data-at="2581" title="两车齐平　00:43">并排争冠</button>
+<button data-at="2821" title="63 号过线　00:47"><svg><use href="#finish"/></svg>冲线</button>
+</nav>
+<div class="cluster">
+<div class="rates" role="group" aria-label="播放速度"><button data-speed=".25" aria-pressed="false">0.25×</button><button data-speed=".5" aria-pressed="false">0.5×</button><button data-speed="1" aria-pressed="true">1×</button></div>
+<button class="icon" id="repeat" title="循环（L）" aria-label="循环" aria-pressed="false"><svg><use href="#loops"/></svg></button>
+<button class="icon" id="mute" title="静音或恢复（M）" aria-label="静音" aria-pressed="false"><svg><use href="#sound"/></svg></button>
+<button class="icon" id="fullscreen" title="全屏（F）" aria-label="全屏"><svg><use href="#expand"/></svg></button>
+</div>
+</div></div>
+</div>
+<div class="figures">
+<div><small>63 号名次</small><strong id="rank">P13</strong></div>
+<div><small>模拟时速</small><span><strong id="speed">0</strong><em>KM/H</em></span></div>
+<div><small>机位高度</small><span><strong id="height">2.48</strong><em>M</em></span></div>
+<div><small>镜头焦距</small><span><strong id="lens">22</strong><em>MM</em></span></div>
+<div class="map">
+<svg id="course" viewBox="-512 -64 1250 495" aria-label="2.7 公里赛道和 63 号当前位置" role="img"><path id="base"></path><path id="route"></path><path id="lap"></path><path id="line" d="M0 -21V22"></path><circle id="dot" r="16"/></svg>
+<span>2.700 KM</span>
+</div>
+</div>
+<div class="local">
+<div class="overline"><h3>近车位置</h3><span id="shot">末排发车</span><div class="legend"><span><svg viewBox="0 0 20 20"><path d="m3 3 16 7-16 7 3-7z" fill="currentColor" stroke="none"/></svg>穿越机</span><span><i></i>5 m</span></div></div>
+<canvas id="formation" aria-label="俯视示意。按里程展直赛道，车头朝右。"></canvas>
+</div>
+</section>
+<aside aria-label="实时计时">
+<div class="timinghead"><h2>即时排名</h2><div>距 63 号 <span>/ M</span></div></div>
+<div class="field" id="standings"></div>
+<div id="tip">点车名定格两车并排，点 63 号回到发车。</div>
+</aside>
+</main>
+<footer>
+<div><span>赛道按里程展开</span><i>·</i><span>正值在前，负值在后</span><i>·</i><span>数据来自本片模拟</span></div>
+<div class="keyboard"><kbd>空格</kbd>播放<kbd>←</kbd><kbd>→</kbd>逐帧<kbd>[</kbd><kbd>]</kbd>前后超车<kbd>F</kbd>全屏</div>
+</footer></div>
+@@MATCH@@
+<script>
+'use strict';
+const telemetry=@@DATA@@;
+@@SCRIPT@@
+</script></body></html>

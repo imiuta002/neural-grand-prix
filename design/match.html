@@ -1,0 +1,55 @@
+<dialog id="match" aria-labelledby="match-heading">
+<div class="m-layout">
+<div class="m-head">
+ <h2 id="match-heading"><svg viewBox="0 0 24 20"><path d="M1 2h9v16H1zM14 2h9v16h-9z"/></svg>双机位定格</h2>
+ <button type="button" id="m-close" autofocus aria-label="关闭，回到当前穿越机画面" title="返回计时台（Esc）">返回计时台<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div class="m-pair">
+ <section class="m-view" data-camera="a">
+  <div class="m-cap"><b>正片</b><span>24 FPS</span><strong id="m-main-name"></strong></div>
+  <div class="m-viewer" id="m-main"></div>
+  <div class="m-jog">
+   <a id="m-main-link" href="分站回看.html" target="_blank" rel="noopener" title="打开分站回看，停在这一帧">正片回看<svg><use href="#ext"/></svg></a>
+   <button id="m-alt" hidden>更换正片</button>
+   <button id="m-back" title="正片上一帧（，）" aria-label="正片上一帧"><svg><use href="#previcon"/></svg></button>
+   <output id="m-master-n"></output>
+   <button id="m-step" title="正片下一帧（。）" aria-label="正片下一帧"><svg><use href="#previcon"/></svg></button>
+  </div>
+ </section>
+ <section class="m-view" data-camera="b">
+  <div class="m-cap"><b>穿越机</b><span>60 FPS</span><strong id="m-fpv-name"></strong></div>
+  <div class="m-viewer" id="m-fpv"></div>
+  <div class="m-jog">
+   <button id="m-play" title="从这里继续播放穿越机镜头（空格）"><svg><use href="#start"/></svg>继续飞行</button>
+   <button id="m-fback" title="穿越机上一帧（←）" aria-label="穿越机上一帧"><svg><use href="#previcon"/></svg></button>
+   <output id="m-fpv-n"></output>
+   <button id="m-fstep" title="穿越机下一帧（→）" aria-label="穿越机下一帧"><svg><use href="#previcon"/></svg></button>
+  </div>
+ </section>
+</div>
+<div id="m-alert" role="alert" hidden>双机位需要同一文件夹下的《AI大奖赛·高清.mp4》。<button id="m-select">选择高清正片</button><input type="file" id="m-file" accept="video/mp4,.mp4" hidden></div>
+<div class="m-nav">
+ <div class="m-readout">
+  <span class="m-place"><span>63 号</span><b id="m-rank"></b></span>
+  <span id="m-rival"></span>
+  <span id="m-offset" title="按赛道时间匹配，数字是两台摄影机取样时刻相差的毫秒数"></span>
+ </div>
+ <div class="m-line">
+  <button id="m-left" aria-label="上次并排" title="上次并排（[）"><svg viewBox="0 0 24 24"><path d="m13 6-6 6 6 6m5-12-6 6 6 6"/></svg></button>
+  <div class="rail"><div id="m-done"></div><div id="m-ticks" aria-hidden="true"></div><b></b><input type="range" id="m-scrub" min="1" max="2880" value="1" step="1" aria-label="按穿越机时间选择并排画面"></div>
+  <button id="m-right" aria-label="下次并排" title="下次并排（]）"><svg viewBox="0 0 24 24"><path d="m13 6-6 6 6 6m5-12-6 6 6 6"/></svg></button>
+ </div>
+ <div id="m-opponents" role="group" aria-label="按比赛顺序选择 12 次超越"></div>
+ <div class="m-quick">
+  <button data-dual="121">熄灯</button>
+  <button data-main="963">低看台</button>
+  <button data-main="1385">直升机</button>
+  <button data-main="2267">重刹</button>
+  <button data-main="2355">高看台</button>
+  <button data-main="2590">追击</button>
+  <button data-dual="2821">冲线</button>
+  <span id="m-keys"><kbd>，</kbd><kbd>。</kbd>正片 <kbd>←</kbd><kbd>→</kbd>穿越机</span>
+ </div>
+</div>
+</div>
+</dialog>

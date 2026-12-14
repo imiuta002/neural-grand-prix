@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080f12">
+<title>AI 大奖赛 · 决胜弯导播台</title>
+<style>
+@font-face{font-family:Pit;src:url('@@race@@') format('woff2');font-style:italic;font-weight:800}
+@font-face{font-family:Numeral;src:url('@@num@@') format('woff2');font-weight:600}
+@font-face{font-family:Display;src:url('@@body@@') format('woff2');font-weight:700}
+:root{--mint:#5bffd2;--orange:#ff8c4d;--paper:#f0f5f3;--mid:#a8b9bc;--line:#2a373b;--tint:#12312e;--bg:#080f12;--text:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--mono:Numeral,ui-monospace,monospace;--speed:14px}
+*{box-sizing:border-box}body,h1,h2,p,button,figure{margin:0}html{background:var(--bg);color:var(--paper);font:15px/1.45 var(--text);-webkit-text-size-adjust:100%}
+body{min-height:100svh;display:grid;align-items:center;padding:0 max(env(safe-area-inset-left),3.2vw) max(env(safe-area-inset-bottom),10px) max(env(safe-area-inset-right),3.2vw)}
+button{border:0;display:flex;align-items:center;justify-content:center;padding:0;background:none;color:inherit;font:600 14px/1.3 var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap}
+button:disabled{opacity:.38;cursor:default}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+[hidden]{display:none!important}button svg,.icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+#suite{width:min(100%,max(935px,calc((100svh - 291px) * 2.2222)),1690px);min-width:0;margin:0 auto;background:var(--bg)}
+#suite:fullscreen,#suite.cinema{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#05090b}
+#suite.cinema{position:fixed;inset:0;z-index:8}
+.film{width:100%;min-width:0}#suite:is(:fullscreen,.cinema) .film{width:min(100%,calc((100dvh - 225px) * 2.2222));min-width:min(100%,720px)}
+header,.identity,.logo,.challenge,.team,.row,.timebar,.transport,.cluster,.rail,.info,.gap,.speed,.views,.speeds,.points,footer,.playclock,.playclock span,.clock{display:flex;align-items:center}
+header,.row,.transport,footer{justify-content:space-between}
+header{min-height:74px;border-bottom:1px solid var(--line);gap:20px}
+.identity{gap:20px}.logo{gap:10px}.logo svg{width:44px;height:32px;color:var(--mint)}
+.logo strong{font:italic 800 27px/.94 Pit,sans-serif;letter-spacing:.1px;white-space:nowrap}.logo strong i{color:var(--mint)}
+h1{border-left:1px solid #415055;padding-left:19px;font-size:17px;font-weight:650;letter-spacing:1.5px;white-space:nowrap}
+.challenge{gap:clamp(12px,1.8vw,36px);font:700 17px/.97 Display,var(--text);--team:var(--mint)}.team{gap:9px}.team:last-child{--team:var(--orange)}
+.team b{font:italic 800 29px/.9 Pit,sans-serif;color:var(--team)}.team .rank{color:var(--team);background:color-mix(in srgb,var(--team) 12%,transparent);padding:5px 7px 6px;font:600 13px/.98 var(--mono);border-radius:3px;min-width:30px;text-align:center}
+.gap{gap:7px;justify-content:center;min-width:148px;font:600 13px/1 var(--text);color:var(--mid)}
+.gap b{font:600 18px/1 var(--mono);color:var(--paper);width:3.1em;text-align:right;letter-spacing:-.4px}.gap[data-side="1"] b{color:var(--mint)}.gap[data-side="0"] b{color:var(--paper)}.gap i{font:600 13px/.95 var(--mono);color:var(--mid);margin-left:-2px}
+.row{min-height:58px;gap:16px}
+.views,.speeds,.points{gap:4px}.views button{height:36px;border-radius:4px;padding:0 16px;gap:10px;color:#c7d0d1}
+.views button:first-child{padding-left:13px}.views button svg{width:16px;height:16px}
+kbd{font:600 12px/1 var(--mono);border:1px solid #445459;border-radius:3px;height:20px;min-width:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 4px;color:var(--mid)}
+.views button[aria-pressed=true]{color:var(--mint);background:var(--tint)}
+.views button[aria-pressed=true] kbd{border-color:#357d6b;color:var(--mint)}
+.info{gap:20px;color:var(--mid);font:600 13px/1 var(--mono)}
+.speed{gap:7px;font-size:12px;white-space:nowrap}.speed strong{font:italic 800 29px/1 Pit,sans-serif;color:var(--paper)}.speed i{font:600 13px/1 var(--mono);color:var(--mint);font-style:normal}
+.speed svg{color:var(--mint);width:21px;height:21px}
+#serial{padding-left:19px;border-left:1px solid var(--line);min-width:71px;padding-block:3px}
+#screen{width:100%;aspect-ratio:20/9;position:relative;overflow:hidden;background:#101c22;isolation:isolate;contain:paint;font-variant-numeric:tabular-nums}
+video,#screen .tiles,#one,#error{position:absolute;width:100%;height:100%;display:block;left:0;top:0;margin:0}
+video{pointer-events:none;background:#0a1115;object-fit:fill}
+#screen:not([data-cam="0"]) video{width:200%;height:200%}
+#screen:is([data-cam="2"],[data-cam="4"]) video{left:-100%}
+#screen:is([data-cam="3"],[data-cam="4"]) video{top:-100%}
+#screen .tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+#screen .tiles::before,#screen .tiles::after{content:"";position:absolute;inset:calc(50% - 1.5px) 0;height:3px;background:var(--bg);pointer-events:none;z-index:1}
+#screen .tiles::after{inset:0 calc(50% - 1.5px);width:3px;height:100%}
+#screen:not([data-cam="0"]) .tiles,#screen[data-cam="0"] #one{display:none}
+#one,#screen .tile{display:flex;align-items:flex-start;justify-content:flex-start;position:relative;width:100%;height:100%;padding:clamp(9px,1.22vw,19px);outline-offset:-4px}
+#one{position:absolute;cursor:pointer}
+.flag{gap:7px;background:rgba(5,12,16,.83);border-radius:2px;font-size:13px;letter-spacing:.3px;line-height:1;display:inline-flex;align-items:center;padding:6px 10px 7px 9px;box-shadow:0 1px 4px #02061122;pointer-events:none}
+.flag i{font:italic 800 17px/1 Pit,sans-serif;letter-spacing:.5px;color:var(--mint)}
+.flag em{font:600 12px/1 var(--mono);padding-left:8px;border-left:1px solid #617476;margin-left:2px;color:var(--mint)}
+.flag em[data-car="52"]{color:var(--orange)}
+#soloFlag{padding-right:12px}#soloFlag em{font:600 13px/1 var(--text);color:#d4dfe3}
+#screen .tile::after{content:"";position:absolute;inset:2px;outline:2px solid transparent;outline-offset:-2px;pointer-events:none}
+#error{background:#091115ea;align-content:center;text-align:center;color:white;line-height:1.7;padding:15px;font-size:14px}
+.timebar{gap:18px;margin-top:7px;height:38px}
+.clock,.total{font:600 13px/1 var(--mono);letter-spacing:.25px}.clock{color:var(--mint)}.total{color:var(--mid)}
+.rail{flex:1;position:relative;height:100%;--head:0%}.rail .base,.rail .line{position:absolute;left:0;display:block;height:4px;width:100%;background:#304043;border-radius:2px;pointer-events:none}
+.rail .line{width:var(--head);background:var(--mint)}.rail .dot{position:absolute;width:12px;height:12px;margin-left:-6px;background:var(--mint);border-radius:50%;left:var(--head);box-shadow:0 0 0 2px #080f1266;pointer-events:none;z-index:2}
+.rail mark{position:absolute;display:block;top:calc(50% - 6px);height:12px;width:2px;border-radius:4px;left:var(--pos);background:var(--paper);pointer-events:none;z-index:1}
+.rail mark:last-of-type{background:var(--orange)}
+.rail input{position:absolute;inset:0;appearance:none;-webkit-appearance:none;cursor:pointer;opacity:0;touch-action:pan-y;margin:0;width:100%;height:100%;background:none}
+.rail:focus-within .dot{outline:1px solid var(--mint);outline-offset:3px}.rail input::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:30px;background:transparent}
+.rail input::-moz-range-thumb{height:30px;width:1px}
+.transport{gap:10px;min-height:48px}.cluster{gap:6px}
+.tool{width:38px;height:38px;border-radius:4px}.tool.step svg{width:18px}.tool[aria-pressed="true"]{color:var(--mint);background:var(--tint)}
+#play{background:var(--mint);color:#061713;width:53px;height:42px;border-radius:5px;margin-right:5px}#play svg{width:22px;height:22px}
+#play svg:first-child{margin-left:3px}#play.playing svg:first-child,#play:not(.playing) svg:last-child,#mute[aria-pressed="true"] svg:first-child,#mute[aria-pressed="false"] svg:last-child{display:none}
+.points{gap:8px}.points button{height:35px;padding:0 14px;background:#152225;gap:7px;line-height:1;border-radius:4px;font-size:13px;letter-spacing:.4px}
+.points button svg{width:16px;height:16px;color:var(--mint)}.points button:last-child svg{color:var(--orange)}
+.points [aria-current="true"]{box-shadow:inset 0 0 0 1px var(--mint);color:var(--mint)}
+.speeds{gap:2px;padding-right:13px;border-right:1px solid var(--line);margin-right:7px}
+.speeds button{min-width:26px;font:600 13px/1 var(--mono);color:var(--mid);padding:0 10px;height:32px;border-radius:4px}
+.speeds [aria-pressed="true"]{background:#253335;color:white}
+footer{min-height:45px;margin-top:11px;border-top:1px solid var(--line);font-size:12px;color:#92a6a8;gap:10px}
+footer .key{display:flex;align-items:center;gap:6px}footer .key span:not(:last-child){margin-right:9px}footer kbd{font-size:11px;height:18px}
+.mobile{display:none}
+@media(hover:hover){.views button:hover,.tool:not(:disabled):hover,.points button:hover,.speeds button:hover{color:var(--mint);background:#18312f}#play:hover{background:#a2ffe5}#screen .tile:hover::after{outline-color:#5bffd2bb}#screen .tile:hover .flag{color:var(--mint);background:#091c1d}}
+@media(max-width:1080px){.challenge{gap:10px}.identity{gap:13px}h1{font-size:15px;padding-left:13px;letter-spacing:.5px}.logo strong{font-size:24px}.logo svg{width:36px}.team{gap:6px}.challenge .team{font-size:16px}.gap{min-width:127px;gap:5px}.gap b{font-size:16px}.views button{padding:0 11px}.points button{padding:0 11px}.speeds button{padding:0 7px}.cluster{gap:2px}.info{gap:12px}.speeds{margin-right:3px;padding-right:9px}#serial{padding-left:12px}.tool{width:36px}.logo{gap:7px}}
+@media(max-width:900px){body{align-items:start}header{min-height:64px}.challenge .team span:not(.rank){display:none}.views button{padding:0 9px;gap:7px}.views button:first-child{padding-left:9px}.views button:first-child svg{display:none}.speed i{display:none}.points button{padding:0 10px;letter-spacing:0}.points button:nth-child(2) svg{display:none}.speeds button{padding:0 5px}.speeds{padding-right:5px}#play{width:46px;margin-right:2px}.tool{width:35px}.cluster{gap:1px}.points{gap:5px}.timebar{gap:13px}.transport{gap:4px}footer .key{display:none}}
+@media(max-width:780px){body{padding-inline:clamp(11px,3.15vw,24px)}header{min-height:0;display:block;border:none;padding-top:17px}.identity{justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}h1{border:0;padding:0}.challenge{padding:15px 0 8px;justify-content:space-between}.challenge .team span:not(.rank){display:block}.team{gap:6px}.gap{min-width:105px}.gap b{width:auto;letter-spacing:-.5px}.views button{padding:0 11px;gap:5px;height:36px}.views button:first-child{padding-left:11px}.views button kbd,.speed i{display:none}.views{gap:2px}.row{min-height:53px;gap:6px}.info{font-size:12px;gap:9px}.speed{font-size:10px;gap:4px}.speed svg{width:18px}.speed strong{font-size:23px}.timebar{margin-top:2px}.transport{flex-wrap:wrap;row-gap:15px}.cluster{gap:5px}.points{order:1;flex:100%;gap:8px}.points button{flex:1;height:41px}.points button:nth-child(2) svg{display:block}.speeds button{padding:0 9px;height:38px}.tool{width:38px;height:40px}#play{width:50px;margin-right:3px}#screen .tiles::before{height:2px;top:calc(50% - 1px)}#screen .tiles::after{width:2px;left:calc(50% - 1px)}.flag{padding:4px 7px 5px 6px;font-size:12px;gap:5px}.flag i{font-size:15px}.flag em{font-size:11px;padding-left:5px}.mobile{display:block;font-size:13px;color:#b3c5c7;margin-top:20px}footer{line-height:1.6;margin-top:17px;padding-top:13px;align-items:flex-start}.clock,.total{font-size:12px}.transport .tool svg{width:19px}#screen .tile{padding:8px}#suite.cinema .film{min-width:100%}}
+@media(max-width:560px){#suite{width:100%}.logo strong{font-size:22px}h1{font-size:14px}.logo svg{width:34px;height:26px}.challenge .team{font-size:14px;gap:5px}.team b{font-size:25px}.team .rank{font-size:11px;padding:4px 4px 5px;min-width:24px}.gap{font-size:12px;gap:4px;min-width:0}.gap b{font-size:15px}.gap i{font-size:12px}.challenge{gap:5px}.views button,.views button:first-child{font-size:13px;padding:0 9px;gap:3px}.views{gap:0}.info{font-size:11px}.speed{gap:4px}.speed strong{font-size:22px}.speed svg{display:none}#serial{display:none}.transport{row-gap:14px}.cluster{gap:2px}.tool{width:34px}.speeds{padding-right:5px;gap:1px}.speeds button{padding:0 6px;font-size:12px}.points button{font-size:13px;padding:0 8px;height:42px}.points{gap:6px}.timebar{gap:12px}#play{width:44px;height:40px;margin-right:1px}#screen{width:100vw;margin-left:calc((100% - 100vw)/2)}#screen .tile{padding:5px}.flag{font-size:10px;gap:4px;padding:3px 5px 4px 5px}.flag i{font-size:13px}.flag em{font-size:10px}.timebar{height:45px}#soloFlag{font-size:12px;padding:5px 8px}#soloFlag em{font-size:11px}.mobile{font-size:12px}.timebar{margin-top:3px}.rail .dot{width:13px;height:13px}}
+@media(max-width:400px){.logo strong{font-size:20px}.logo svg{width:28px}.views button,.views button:first-child{padding:0 7px}.transport{gap:0;row-gap:12px}.speeds button{padding-inline:4px}.cluster{gap:1px}#play{width:41px}.points button{padding:0 6px;font-size:12px;gap:4px}.team b{font-size:22px}.challenge .team{font-size:13px;gap:4px}.gap b{font-size:14px}.tool{width:32px}.timebar{gap:10px}.gap{font-size:11px}}
+@media(max-width:355px){.logo strong{font-size:18px}h1{font-size:13px}.challenge .team span:not(.rank){display:none}.views button,.views button:first-child{padding:0 5px}.speed{font-size:9px}.speed strong{font-size:20px}.tool{width:29px}#play{width:35px}.transport .tool svg{width:17px}.speeds button{font-size:11px;padding-inline:3px}.clock,.total{font-size:11px}.points button{font-size:12px;gap:4px}.points button svg{width:14px}#screen .tile{padding:4px}.flag{font-size:9px}.flag i{font-size:11px}.mobile{line-height:1.65;margin-top:12px}footer{margin-top:12px;padding-top:9px}}
+@media(min-width:781px) and (max-height:770px){#suite{width:min(100%,max(810px,calc((100svh - 237px)*2.2222)))}header{min-height:58px}.row{min-height:50px}.timebar{margin-top:1px;height:34px}.transport{min-height:44px}footer{min-height:34px;margin-top:6px;border:none}}
+@media(max-height:580px) and (orientation:landscape){
+body{padding:0 max(1.5vw,env(safe-area-inset-left)) max(0px,env(safe-area-inset-bottom)) max(1.5vw,env(safe-area-inset-right));align-items:center}
+#suite,#suite:is(:fullscreen,.cinema) .film{width:min(100%,calc((100dvh - 87px)*2.2222));min-width:min(100%,470px)}
+header,.mobile,footer,.points,.info .speed svg,.views button kbd,.views button:first-child svg{display:none}
+.row{min-height:36px}.views{gap:1px}.views button,.views button:first-child{height:30px;font-size:12px;padding:0 8px}.info{font-size:11px;gap:8px}.speed{font-size:10px;gap:4px}.speed strong{font-size:20px}.speed i{display:none}#serial{padding:0 0 0 8px;min-width:56px}
+.timebar{height:21px;margin:0}.timebar span{font-size:11px}.transport{min-height:30px;flex-wrap:nowrap;gap:5px}.transport .tool{height:30px;width:32px}#play{width:42px;height:30px}.speeds button{height:29px}.transport .cluster{gap:3px}.timebar{gap:12px}#screen{width:100%;margin:0}
+}
+@media(min-width:781px){#suite:is(:fullscreen,.cinema) footer{display:none}}
+.edits .views button{position:relative}
+.edits .views button[data-live]::after{content:"";position:absolute;background:var(--mint);height:2px;bottom:1px;left:19%;right:19%;border-radius:1px}
+.edits .views button[data-live]{color:var(--mint)}
+.edits #screen[data-program] #code{color:var(--mint)}
+@media (min-width:781px) and (max-width:940px){.edits .views button{padding-inline:7px;gap:5px}}
+@media (max-width:615px){.edits .views button,.edits .views button:first-child{padding-inline:clamp(4px,calc(4.5vw - 10px),10px)}}
+@media (max-width:383px){.edits .views button,.edits .views button:first-child{padding-inline:4px}.edits .info{gap:4px}}
+@media (max-width:341px){.edits .views button,.edits .views button:first-child{font-size:12px;padding-inline:4px}}
+</style>
+<style>@@CUT_STYLE@@</style>
+</head>
+<body>
+<main id="suite" class="edits">
+<div class="film">
+<header>
+<div class="identity">
+<div class="logo">
+<svg viewBox="0 0 54 35" aria-hidden="true"><g fill="currentColor" transform="translate(9 1) skewX(-15)"><path d="M0 0h8v8H0zM8 8h8v8H8zM0 16h8v8H0zM16 0h27v8H16zM24 8h12v8H24zM16 16h13v8H16zM8 24h14v8H8z"/></g></svg>
+<strong>NEURAL <i>GRAND PRIX</i></strong></div>
+<h1>决胜弯导播台</h1></div>
+<div class="challenge" aria-label="实时车距与名次">
+<div class="team"><b>63</b><span>GPT-6.3</span><span class="rank" id="white">P2</span></div>
+<div class="gap" id="gap" data-side="-1"><span id="action">落后</span><b id="dist">12.57</b><i>m</i></div>
+<div class="team"><span class="rank" id="orange">P1</span><span>Claude</span><b>52</b></div>
+</div>
+</header>
+<div class="row">
+<nav class="views" aria-label="机位切换">
+<button data-view="0" aria-pressed="true" title="四路同屏（0）"><kbd>0</kbd><svg viewBox="0 0 24 24"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>同屏</button>
+<button data-view="1" aria-pressed="false" title="正片净画面（1）"><kbd>1</kbd>正片</button>
+<button data-view="2" aria-pressed="false" title="直升机（2）"><kbd>2</kbd>直升机</button>
+<button data-view="3" aria-pressed="false" title="看台（3）"><kbd>3</kbd>看台</button>
+<button data-view="4" aria-pressed="false" title="车载（4）"><kbd>4</kbd>车载</button>
+<button data-view="5" aria-pressed="false" title="自动导播 · 跟随超车切换镜头（5）" aria-label="自动导播"><kbd>5</kbd>导播</button>
+<button id="edit" aria-pressed="false" title="自剪镜头，导出有声视频（E）"><kbd>E</kbd>自剪</button>
+</nav>
+<div class="info">
+<div class="speed" id="speed" title="63 号赛车模拟时速"><svg class="icon" viewBox="0 0 24 24"><path d="M3.9 18a10 10 0 1 1 16.2 0H3.9ZM12 14l5-6"/><circle cx="12" cy="14" r="1" fill="currentColor"/></svg><i>#63</i><strong id="kph">219</strong>KM/H</div>
+<span id="serial" title="正片帧号">F2710</span>
+</div>
+</div>
+<section id="screen" data-cam="0" aria-label="四路同步回放">
+<video playsinline webkit-playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-label="63 号追击 52 号，同步四机位" src="@@VIDEO@@"></video>
+<div class="tiles">
+<button class="tile" data-tile="1" aria-label="放大正片"><span class="flag"><i>01</i>正片</span></button>
+<button class="tile" data-tile="2" aria-label="放大直升机画面"><span class="flag"><i>02</i>直升机</span></button>
+<button class="tile" data-tile="3" aria-label="放大看台画面"><span class="flag"><i>03</i>看台</span></button>
+<button class="tile" data-tile="4" aria-label="放大车载画面"><span class="flag"><i>04</i>车载<em id="mount" data-car="63">#63</em></span></button>
+</div>
+<button id="one" aria-label="返回四路同屏" title="点击返回四路同屏"><span class="flag" id="soloFlag"><i id="code">01</i><span id="feed">正片</span><em id="place">跟拍</em></span></button>
+<div id="error" role="alert" hidden>浏览器无法播放内嵌的 4K 视频。<br>可以用支持 H.264 的浏览器打开，或直接播放《AI大奖赛·决胜弯四机位.mp4》。</div>
+</section>
+<div class="timebar">
+<span id="time" class="clock" title="回放时间">00:00.000</span>
+<div class="rail"><div class="base"></div><div class="line"></div><mark style="--pos:54.21245%"></mark><mark style="--pos:95.97070%"></mark><div class="dot"></div>
+<div id="clips" hidden aria-hidden="true"></div>
+<input type="range" min="2710" max="2983" step="1" value="2710" id="seek" aria-label="按帧定位" aria-valuetext="第 2710 帧"></div>
+<span class="total">00:11.417</span>
+</div>
+<div class="transport">
+<div class="cluster">
+<button class="tool" id="play" aria-label="播放" title="播放或暂停（空格）"><svg viewBox="0 0 24 24" stroke="none" style="stroke:none;fill:currentColor"><path d="M4.5 4.3v15.4c0 1.25 1.2 2.06 2.4 1.4l13.7-7.7a1.6 1.6 0 0 0 0-2.8L6.9 2.9c-1.2-.66-2.4.15-2.4 1.4Z"/></svg><svg viewBox="0 0 24 24" style="stroke:none;fill:currentColor"><rect x="4" y="3" width="6" height="18" rx="1"/><rect x="14" y="3" width="6" height="18" rx="1"/></svg></button>
+<button class="tool step" id="prev" title="上一帧（←）" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M4 4v16m16-15L8 12l12 7Z"/></svg></button>
+<button class="tool step" id="next" title="下一帧（→）" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M20 4v16M4 5l12 7-12 7Z"/></svg></button>
+</div>
+<nav class="points" aria-label="定格关键瞬间">
+<button data-f="2858" title="前轴并排 · F2858"><svg viewBox="0 0 24 24"><path d="M5 7h5v12H5zM14 7h5v12h-5zM2 3h20"/></svg>两车并排</button>
+<button data-f="2859" title="63 号领先 8 厘米 · F2859"><svg viewBox="0 0 24 24"><path d="M5 10h5v11H5zM14 3h5v11h-5z"/></svg>首次领跑</button>
+<button data-f="2972" title="63 号冲线 · F2972"><svg viewBox="0 0 24 24"><path d="M4 3v18M4 4h16v11H4"/><path d="M4 4h5.34v5.5H4zm5.34 5.5h5.33V15H9.34zm5.33-5.5H20v5.5h-5.33Z" fill="currentColor" stroke="none"/></svg>冠军冲线</button>
+</nav>
+@@CUT_ACTIONS@@
+<div class="cluster">
+<div class="speeds" role="group" aria-label="播放速度">
+<button data-rate=".25" aria-pressed="false">0.25×</button>
+<button data-rate=".5" aria-pressed="false">0.5×</button>
+<button data-rate="1" aria-pressed="true">1×</button>
+</div>
+<button class="tool" id="loop" aria-pressed="false" aria-label="循环播放" title="循环播放（L）"><svg viewBox="0 0 24 24"><path d="m15 2 4 4-4 4M3 11v-.5A4.5 4.5 0 0 1 7.5 6H19m-10 8-4 4 4 4m12-11v2.5a4.5 4.5 0 0 1-4.5 4.5H5"/></svg></button>
+<button class="tool" id="mute" aria-pressed="false" aria-label="静音" title="静音或恢复（M）"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9Zm13 0 6 6m0-6-6 6"/></svg></button>
+<button class="tool" id="full" aria-label="全屏" title="全屏或还原（F）"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5"/></svg></button>
+</div>
+</div>
+<p class="mobile">点「导播」自动切镜。点画面放大机位，再点一次返回同屏。</p>
+<footer>
+<span>63 号模拟遥测　·　纵向车距　·　24 帧 / 秒</span>
+<div class="key"><kbd>0–4</kbd><span>切机位</span><kbd>5</kbd><span>自动导播</span><kbd>空格</kbd><span>播放</span><kbd>←</kbd><kbd>→</kbd><span>逐帧</span><kbd>F</kbd><span>全屏</span></div>
+</footer>
+<div id="footage" hidden>
+<span id="cueHelp">选机位从当前帧切镜。<span>按 0 看四路，按 5 预览。关页前请存剪辑表。</span></span>
+<span class="cutsNav" role="group" aria-label="镜头定位">
+<button id="earlyClip" aria-label="上一切点" title="上一切点（[）"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+<span id="whichCut">01 / 01</span>
+<button id="lateClip" aria-label="下一切点" title="下一切点（]）"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+<button id="liftClip" title="合并到上一个镜头（退格键）">删切点</button>
+</span>
+<span class="catalog"><button id="resetList" title="恢复单路正片，可以撤销">清空</button><button id="openCues">读入剪辑表</button><button id="saveCues">存剪辑表</button><input id="sourceList" type="file" accept=".json,application/json" hidden></span></div>
+</div>
+<dialog id="transfer" aria-labelledby="outputTitle" aria-describedby="status">
+  <div class="ribbon">NEURAL <em>GRAND PRIX</em>　/　REPLAY</div>
+  <h2 id="outputTitle">导出我的剪辑</h2>
+  <p id="status" role="status"></p>
+  <progress id="bar" max="274" value="0" hidden></progress>
+  <div class="actions">
+    <button id="dismiss">取消</button><button id="backup">存剪辑表</button>
+    <a id="download" download="AI大奖赛·我的导播.mp4" hidden>保存 MP4</a>
+  </div>
+</dialog>
+</main>
+<script>
+'use strict';
+(function(){
+const $=q=>document.querySelector(q), $$=q=>Array.from(document.querySelectorAll(q));
+const v=$('video'),stage=$('#screen'),suite=$('#suite'),rail=$('.rail'),slider=$('#seek'),control=$('#play');
+const cuts=@@EDL@@;
+const DATA=@@DATA@@, first=Number(slider.min), last=Number(slider.max), fps=24;
+const buttons=$$('[data-view]'), moments=$$('[data-f]'), rates=$$('[data-rate]');
+const cap=n=>Math.max(first,Math.min(last,Math.round(n)));
+const frameFor=t=>cap(first+Math.floor(Math.max(0,t)*fps+.0001));
+const label=(el,str)=>{if(el.textContent!==str)el.textContent=str};
+const pressed=(b,test)=>b.setAttribute('aria-pressed',String(test));
+const num=(n,w=2)=>String(n).padStart(w,'0');
+const tc=index=>{const ms=Math.round(index*1000/fps);return '00:'+num(Math.floor(ms/1000))+'.'+num(ms%1000,3)};
+let frame=-1, view=0, dragging=false, resume=false, pending=0, failed=false, callback=0;
+const titles=['同屏','正片','直升机','看台','车载'];
+@@CUT_ENGINE@@
+@@CUT_APP@@
+function caption(n){
+  const auto=view===5;
+  let live=view;
+  if(auto){
+    const list=editing?own:cuts;
+    live=list[0][1];
+    for(const [start,k] of list){if(start>n)break;live=k;}
+  }
+  if(stage.dataset.cam!==String(live))stage.dataset.cam=String(live);
+  const program=auto?String(live):'';
+  if(stage.dataset.program!==program){
+    stage.dataset.program=program;
+    for(const b of buttons)b.toggleAttribute('data-live',auto&&+b.dataset.view===live);
+  }
+  const car=n<2810?'63':'52';
+  $('#mount').dataset.car=car;
+  label($('#mount'),'#'+car);
+  if(editing)showClip(n);
+  if(!live)return;
+  label($('#code'),num(live));label($('#feed'),titles[live]);
+  let spot='';
+  if(live===1)spot=n<2752?'逼近':n<2788?'交叉走线':n<2906?'轮对轮':n<2948?'拉开车距':n<2978?'终点线':'冠军';
+  if(live===2)spot=n<2791?'迎面低飞':n<2906?'垂直俯拍':'尾随冲线';
+  if(live===3)spot=n<2820?'入弯看台':n<2893?'计时塔':n<2945?'直道看台':'终点看台';
+  if(live===4)spot=car+' 号 · '+(n<2770?'进气口':n<2810?'左后视镜':n<2895?'前轴横拍':'进气口');
+  label($('#place'),spot);
+}
+function draw(n,force=false){
+  n=cap(n);
+  if(!force&&frame===n)return;
+  frame=n;
+  const [cm,km]=DATA[n-first];
+  const display=cm>0?'领先':cm<0?'落后':'并排';
+  const lead=(Math.abs(cm)/100).toFixed(2);
+  slider.value=String(n);
+  slider.setAttribute('aria-valuetext','正片第 '+n+' 帧，63 号'+display+(cm===0?'':lead+' 米'));
+  rail.style.setProperty('--head',((n-first)*100/(last-first))+'%');
+  label($('#time'),tc(n-first+(v.ended&&!pending?1:0)));
+  label($('#serial'),'F'+n);
+  label($('#kph'),String(km));
+  label($('#dist'),lead);
+  label($('#action'),display);
+  $('#gap').dataset.side=String(Math.sign(cm));
+  label($('#white'),cm>0?'P1':'P2');
+  label($('#orange'),cm>0?'P2':'P1');
+  $('#prev').disabled=n===first;$('#next').disabled=n===last;
+  for(const b of moments)b.setAttribute('aria-current',String(+b.dataset.f===n));
+  caption(n);
+}
+function select(k){
+  if(k<0||k>5)return;
+  if(editing&&k>0&&k<5){newShot(k);k=5;}
+  const focusIn=stage.contains(document.activeElement);
+  const back=Number(stage.dataset.cam);
+  for(const b of buttons)pressed(b,+b.dataset.view===k);
+  view=k;caption(frame);
+  if(focusIn)(k?$('#one'):$('[data-tile="'+(back||1)+'"]')).focus({preventScroll:true});
+}
+function cancel(){
+  if(!callback)return;
+  if(v.cancelVideoFrameCallback)v.cancelVideoFrameCallback(callback);
+  else cancelAnimationFrame(callback);
+  callback=0;
+}
+function follow(){
+  if(callback || v.paused || v.ended || failed)return;
+  const paint=(now,meta)=>{
+    callback=0;
+    if(!pending&&!v.seeking&&!dragging&&!v.paused&&!v.ended)draw(frameFor(meta?meta.mediaTime:v.currentTime));
+    follow();
+  };
+  callback=v.requestVideoFrameCallback?v.requestVideoFrameCallback(paint):requestAnimationFrame(paint);
+}
+function seek(to){
+  const n=cap(to);
+  pending=n;cancel();
+  draw(n,true);
+  // Seek just inside the exposure so Safari and Chrome both decode the intended frame.
+  if(v.readyState>0) v.currentTime=(n-first+.12)/fps;
+}
+function hold(to){resume=false;v.pause();seek(to)}
+function play(){
+  if(failed)return;
+  if(v.ended || (frame===last&&!pending))seek(first);
+  v.play().catch(e=>{if(e.name!=='AbortError')showError()});
+}
+function toggle(){if(v.paused)play();else v.pause()}
+function showError(){failed=true;cancel();$('#error').hidden=false}
+function playing(){
+  const active=!v.paused&&!v.ended;
+  control.classList.toggle('playing',active);
+  control.setAttribute('aria-label',active?'暂停':v.ended?'重新播放':'播放');
+  if(active)follow();else cancel();
+}
+function resize(){
+  const large=!!document.fullscreenElement||suite.classList.contains('cinema');
+  $('#full').setAttribute('aria-label',large?'退出全屏':'全屏');
+}
+async function full(){
+  if(suite.classList.contains('cinema'))suite.classList.remove('cinema');
+  else if(document.fullscreenElement)await document.exitFullscreen();
+  else{
+    try{await suite.requestFullscreen({navigationUI:'hide'})}
+    catch{suite.classList.add('cinema')}
+  }
+  resize();
+}
+function rate(n){
+  v.playbackRate=n;
+  rates.forEach(b=>pressed(b,Number(b.dataset.rate)===n));
+}
+function loop(){v.loop=!v.loop;pressed($('#loop'),v.loop)}
+function mute(){v.muted=!v.muted;pressed($('#mute'),v.muted)}
+v.addEventListener('error',showError);
+v.addEventListener('loadedmetadata',()=>{if(pending)seek(pending)});
+v.addEventListener('seeked',()=>{
+  if(v.seeking)return;
+  const actual=frameFor(v.currentTime);
+  if(pending&&actual!==pending)return;
+  pending=0;
+  draw(actual,true);follow();
+});
+v.addEventListener('pause',playing);
+v.addEventListener('play',playing);
+v.addEventListener('playing',follow);
+v.addEventListener('ended',()=>{pending=0;playing();draw(last,true)});
+v.addEventListener('volumechange',()=>pressed($('#mute'),v.muted));
+document.addEventListener('fullscreenchange',resize);
+for(const b of buttons)b.addEventListener('click',()=>select(+b.dataset.view));
+for(const b of $$('[data-tile]'))b.addEventListener('click',()=>select(+b.dataset.tile));
+for(const b of moments)b.addEventListener('click',()=>hold(+b.dataset.f));
+for(const b of rates)b.addEventListener('click',()=>rate(+b.dataset.rate));
+$('#one').addEventListener('click',()=>select(0));
+$('#prev').addEventListener('click',()=>hold(frame-1));
+$('#next').addEventListener('click',()=>hold(frame+1));
+control.addEventListener('click',toggle);
+$('#loop').addEventListener('click',loop);
+$('#mute').addEventListener('click',mute);
+$('#full').addEventListener('click',full);
+slider.addEventListener('pointerdown',e=>{
+  dragging=true;resume=!v.paused;
+  v.pause();
+  if(slider.setPointerCapture)slider.setPointerCapture(e.pointerId);
+});
+slider.addEventListener('input',()=>{if(!dragging)v.pause();seek(+slider.value)});
+function finishDrag(){
+  if(!dragging)return;
+  dragging=false;
+  if(resume){resume=false;play()}
+}
+window.addEventListener('pointerup',finishDrag);
+window.addEventListener('pointercancel',finishDrag);
+window.addEventListener('keydown',e=>{
+  if(transfer.open)return;
+  if(editKeys(e))return;
+  if(e.altKey||e.metaKey||e.ctrlKey||e.isComposing)return;
+  const k=e.key.toLowerCase();
+  if(e.repeat && k!=='arrowleft' && k!=='arrowright')return;
+  if(/^[0-5]$/.test(k))select(Number(k));
+  else if(k===' ')toggle();
+  else if(k==='arrowleft'||k==='arrowright')hold(frame+(k==='arrowleft'?-1:1));
+  else if(k==='home')hold(first);
+  else if(k==='end')hold(last);
+  else if(k==='m')mute();
+  else if(k==='l')loop();
+  else if(k==='f')full();
+  else if(k==='escape'&&suite.classList.contains('cinema'))full();
+  else if(k==='escape'&&view)select(0);
+  else return;
+  e.preventDefault();
+});
+draw(first,true);if(v.error)showError();
+})();
+</script>
+</body>
+</html>

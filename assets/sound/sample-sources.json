@@ -1,0 +1,676 @@
+{
+  "title": "VSCO 2 Community Edition",
+  "source": "https://github.com/sgossner/VSCO-2-CE",
+  "revision": "440300901dfe9275fd84e0b7763af1f8443ae62e",
+  "publisher": "Versilian Studios LLC",
+  "license": "CC0 1.0",
+  "notes": "Each unpitched hit or single note is trimmed to its attack, normalized and downmixed to mono with a short fade. FLAC, original sample rates, 16 bit. All arrangement and synthesis in src/sound*.py.",
+  "sources": [
+    {
+      "sample": "cellosp_C1.flac",
+      "path": "Strings/Cello Section/spic/spic_C1_v2_RR1.wav",
+      "git_blob": "a8bd5d4e51a6c38c7ce1949cd1b50850eecb51e6",
+      "sha256": "ce5ff2631108fd994467fb2e2906a868dd3c656d278b13987f739ccb73d82b93",
+      "start_sample": 49,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_E1.flac",
+      "path": "Strings/Cello Section/spic/spic_E1_v2_RR1.wav",
+      "git_blob": "9d40bd22e27a51218e404019a2b5920529cb2015",
+      "sha256": "c5b1ae4c9e75dc45641b0c5e0835184ffb325a545c58b4cf11001bad3e5748ca",
+      "start_sample": 31,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_G1.flac",
+      "path": "Strings/Cello Section/spic/spic_G1_v2_RR1.wav",
+      "git_blob": "373cf1dd9138334460fe9c108e31a3a257d22497",
+      "sha256": "a639db42af6b7cb5f4ce0394e6437bf0cc06da6d2a1d239e0c951b04a60ce8f9",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_B1.flac",
+      "path": "Strings/Cello Section/spic/spic_B1_v2_RR1.wav",
+      "git_blob": "7ea6d7230a2c6c29cd6750c9ff3357edb6621ee5",
+      "sha256": "b38690f49a95a7ee970ee2f8af62032c59644cb20662f0dffdc7c5b85676f4a1",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_D2.flac",
+      "path": "Strings/Cello Section/spic/spic_D2_v2_RR1.wav",
+      "git_blob": "feaa6ecee38e4b5dd478aaf88c2cb1264cc45c4c",
+      "sha256": "6cb01d4cdfbfdf6c97c2d9f1bdde788c3534800572f01122f16f3f30a515af86",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_F2.flac",
+      "path": "Strings/Cello Section/spic/spic_F2_v2_RR1.wav",
+      "git_blob": "3c0258c27207d83e8f932c732c74534b077e3c08",
+      "sha256": "152c11c60c3477745e4b9b54b68746b5181001aa5f269355a8dbc801706a3e43",
+      "start_sample": 98,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_A2.flac",
+      "path": "Strings/Cello Section/spic/spic_A2_v2_RR1.wav",
+      "git_blob": "6023bf05728d62289c152b3deb52f0e194dbf146",
+      "sha256": "c1b2d997f04871fa3cb747a4b3a038bd28c314f2f910e2349062b0b3f311e8d3",
+      "start_sample": 125,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp_C3.flac",
+      "path": "Strings/Cello Section/spic/spic_C3_v2_RR1.wav",
+      "git_blob": "44110289cbce539a41aabc50f6d48a665f563198",
+      "sha256": "4b6198d580ede5fdec19af0489c251ba5dbf4dd93f4535cbc62f4e39c4988e52",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp2_E1.flac",
+      "path": "Strings/Cello Section/spic/spic_E1_v2_RR2.wav",
+      "git_blob": "aa826bae797c1c9b5a4191859fd65321c93949c0",
+      "sha256": "27d827f6f06fa765c63d3e331b8318c4d4b04d9f6d7952c0f7603425789d1b8c",
+      "start_sample": 52,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp2_G1.flac",
+      "path": "Strings/Cello Section/spic/spic_G1_v2_RR2.wav",
+      "git_blob": "e09e531c9a46ac44547c6c040dc7073c12e8c3d3",
+      "sha256": "2f0e995d8db23bd16d173fbb1da509b094ec61b0156f71b500cea67000df4385",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp2_D2.flac",
+      "path": "Strings/Cello Section/spic/spic_D2_v2_RR2.wav",
+      "git_blob": "7566f8e267570edcdcf2e1b8069b4e30baaef610",
+      "sha256": "0ea31c043ec0e1e606b2bfc4fe7f3710ab7cd3ced9035d053a5368f683c73b91",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosp2_F2.flac",
+      "path": "Strings/Cello Section/spic/spic_F2_v2_RR2.wav",
+      "git_blob": "a383e1f075923e4452286f07b4c1a2aae7b9a0b7",
+      "sha256": "89010aea051cb73e70230d47b00fae7d2c4a51e54fdc25b204d633c74102323d",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_G2.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_G2_v2_rr1.wav",
+      "git_blob": "617e0e35885885eced13fb75f1d25603e52852ea",
+      "sha256": "9dc34194369a90b1d8c5e7837f44f78e5009e9dbda97252552255456eeb6056b",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_B2.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_B2_v2_rr1.wav",
+      "git_blob": "11b255c4b3c717ce345ecf3eb0d98638d75e1b1d",
+      "sha256": "bc12bbc53aaecc4a940a32379161edd2cb856102ff002a393826156f01eb3095",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_D3.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_D3_v2_rr1.wav",
+      "git_blob": "4894f893f93143180d5234212d0440110dac0b8f",
+      "sha256": "0062010b0e12c4472e13c9a78a66650f2028028c101bfa4391da8c73854eb05f",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_Fs3.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_F#3_v2_rr1.wav",
+      "git_blob": "f08c57a675190d1f562d4055b8fda58064f69cdc",
+      "sha256": "1c4d83957dc7ebe3a1e54b4becfc9bff70516bbdbae01f0e4e43373805ad9c53",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_A3.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_A3_v2_rr1.wav",
+      "git_blob": "fb4ac5e085c3d9e4a0623247a74004cbd8881f9b",
+      "sha256": "a15ab4563c92de0a184697c75583643ff87e48a2fb4c59fc732214ce2b20ce62",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_C4.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_C4_v2_rr1.wav",
+      "git_blob": "ae3b8629fbbdb12ca1c6627ecdc5c0228ecb9ed0",
+      "sha256": "bedb42e33a69cb79685a2e9ee988fd2968a290e5e49d26dda15fdce86824d9e5",
+      "start_sample": 65,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_E4.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_E4_v2_rr1.wav",
+      "git_blob": "f95512f43f61703daa2c436071627ef6b7bb6a9d",
+      "sha256": "b2a6ff3d2e713051e878efd9cea16612c8e198e63c74115452e483d5a902069d",
+      "start_sample": 0,
+      "samples": 26567,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsp_G4.flac",
+      "path": "Strings/Violin Section/Spic/VlnEns_Spic_G4_v2_rr1.wav",
+      "git_blob": "59f932de2ed91cb8148b600a2a1a4fd0e0914421",
+      "sha256": "25ecd34a06989b19a36d50e60f1bbbb2e6f72074709d78733a72962d55505b74",
+      "start_sample": 0,
+      "samples": 37044,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosus_E1.flac",
+      "path": "Strings/Cello Section/susvib/susvib_E1_v3_1.wav",
+      "git_blob": "666f0d1ba1a76133c12c9859222c1c7094b613cf",
+      "sha256": "ab730f32f0049c57d7a75d69cd11e79f2e2ec6ce23ce63944824f50269d989bd",
+      "start_sample": 0,
+      "samples": 143325,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosus_B1.flac",
+      "path": "Strings/Cello Section/susvib/susvib_B1_v3_1.wav",
+      "git_blob": "56c81412c60a2b04b8556dfa26a7e0127357c5cb",
+      "sha256": "2698101bc42aea35d329dbdb3d74bd3a46685e2c6f56c477c7366d06b3e7ae60",
+      "start_sample": 0,
+      "samples": 143325,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosus_F2.flac",
+      "path": "Strings/Cello Section/susvib/susvib_F2_v3_1.wav",
+      "git_blob": "a384e84a342ab9be12ca55b92c845a3c351b75bf",
+      "sha256": "652b8dfbd8a1d08309a4f1beef22fb9bcee73d365f0505e93079d3ba1822c386",
+      "start_sample": 0,
+      "samples": 143325,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "cellosus_C3.flac",
+      "path": "Strings/Cello Section/susvib/susvib_C3_v3_1.wav",
+      "git_blob": "a192845091cb8e669c72d3ff4a88eb1c5968e626",
+      "sha256": "a5c56b8306d489593429a274aac2def27f34aa93b4aabdd8d55b1f29e55064be",
+      "start_sample": 0,
+      "samples": 143325,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_B2.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_B2_v2.wav",
+      "git_blob": "4f54ea9180f4c11ec3d0e92f556003be59cb0f0c",
+      "sha256": "5c9fc6bee61b48f68d95673c2197a1d2d5d864c8eb27a4fb975638881e9a82bb",
+      "start_sample": 150,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_D3.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_D3_v2.wav",
+      "git_blob": "31143ae1a31ddd57baa38b3e79a4415b108a0007",
+      "sha256": "50e0b3e0afec6a0f8122c76c6778ae9bbfb2dc23f1536085c897c82c5f56f4c0",
+      "start_sample": 1863,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_Fs3.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_F#3_v2.wav",
+      "git_blob": "33a19df9d89a5dbb174b9f72e6ae79a07327b2b6",
+      "sha256": "6088bfe195688c152cfcf9f4103f5ec693c0680589b8ae8e9b1a6cabc2bbb527",
+      "start_sample": 1009,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_A3.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav",
+      "git_blob": "401653718e521b65712da594a53d22184f4a207a",
+      "sha256": "6c6c69dba066230613e97745cc9bb56887caac9a0828295af7b1c6789af701b6",
+      "start_sample": 405,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_C4.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+      "git_blob": "1c8e05059b270f870342a03e19b93882d6dd1e1b",
+      "sha256": "c8c6eca6611b7d6fd282ef05f853f998c1f6f5a9b969343cc5e13c063219c456",
+      "start_sample": 0,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_E4.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+      "git_blob": "2c33cc296b9b3654fd08fc9e9887042eabee738d",
+      "sha256": "27f6c341bd325cf24be1541bc6082733fdc6e6c2c4f0ac1f0c190c7ae2d0ac4d",
+      "start_sample": 823,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_G4.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_G4_v2.wav",
+      "git_blob": "c36674326c6d0b6ae8bf5d20b52b6ddd005719bb",
+      "sha256": "e49c39361a4bcf669bdafe3de2c58ddf40740a2a55c8f104c5e158c0094558a7",
+      "start_sample": 1157,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlnsus_B4.flac",
+      "path": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+      "git_blob": "598c11bd6fb25e33c599836428e03336ad5a5031",
+      "sha256": "c78a25747fe180f275f25f3b0d1c3a307e40c07d8c241950c19429298ad0204d",
+      "start_sample": 838,
+      "samples": 180810,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlntrem_G2.flac",
+      "path": "Strings/Violin Section/Trem/VlnEns_Trem_G2_v2.wav",
+      "git_blob": "c33077784fb76dc501a7957af7f0d5e387de368c",
+      "sha256": "d1edb82de478eef86644c48e54ea78f5f919b695d855120455f7b2d410355a5b",
+      "start_sample": 26,
+      "samples": 149940,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlntrem_D3.flac",
+      "path": "Strings/Violin Section/Trem/VlnEns_Trem_D3_v2.wav",
+      "git_blob": "49809c75b1bc8a2aaf2ff41a258676a43de1ee20",
+      "sha256": "8dfda0d46dbec9fb2ddc27c6a2469deda6051112da0180b7b86617b06145aa41",
+      "start_sample": 182,
+      "samples": 149940,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlntrem_A3.flac",
+      "path": "Strings/Violin Section/Trem/VlnEns_Trem_A3_v2.wav",
+      "git_blob": "66d1023bfd02f10777084846c854141139e7db6d",
+      "sha256": "9c1b797ea1a529bc071eddbe958cca2dc34d502942f4b375e04be94d7f5056bd",
+      "start_sample": 82,
+      "samples": 149940,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlntrem_E4.flac",
+      "path": "Strings/Violin Section/Trem/VlnEns_Trem_E4_v2.wav",
+      "git_blob": "d5c2c00f2317e4bab5b30052f0e0090371ffae93",
+      "sha256": "ab430fa4d15633370c681ef9c3cd29a7beb679ff496772417707e034f58535c9",
+      "start_sample": 171,
+      "samples": 149940,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "vlntrem_G4.flac",
+      "path": "Strings/Violin Section/Trem/VlnEns_Trem_G4_v2.wav",
+      "git_blob": "773928f8f54d93b099250e1c70901928b8681f83",
+      "sha256": "27919bd68a52ce1af53a7500a75789c057a1b1413b8537c727487387d38b81c6",
+      "start_sample": 0,
+      "samples": 149940,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "horn_As1.flac",
+      "path": "Brass/F Horn/sus/MOHorn_sus_A#1_v3_1.wav",
+      "git_blob": "8fe919bf02a81284083f9a356db56591ffbb5e31",
+      "sha256": "5e09ad2ee22d1717cdd57d49a083ee5c07dc2e5e49b2e174bd51fec7c41b8e09",
+      "start_sample": 0,
+      "samples": 165375,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "horn_D2.flac",
+      "path": "Brass/F Horn/sus/MOHorn_sus_D2_v3_1.wav",
+      "git_blob": "aec5cfdb8e2532338f69f6726c77c1d8e5044f0d",
+      "sha256": "9cb196557b9263c768c209f5e36d4a29fa8e3ab1af8ab433a3777311044446ed",
+      "start_sample": 0,
+      "samples": 165375,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "horn_F2.flac",
+      "path": "Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav",
+      "git_blob": "af9345753c5b31083a3e344dd7bbf6c978de59c3",
+      "sha256": "51157a5717f54f1e4ef2464680f29020cae45b0f355f42dd4ee8a5cdc53361d5",
+      "start_sample": 0,
+      "samples": 165375,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "horn_A2.flac",
+      "path": "Brass/F Horn/sus/MOHorn_sus_A2_v3_1.wav",
+      "git_blob": "d4088d29905d60944c524d443f66c55035301e47",
+      "sha256": "c91577d0d8e1bc4c0feb756be5f6fc7cd0c7dfc75627bace1a4ee30e6ab2fc5e",
+      "start_sample": 0,
+      "samples": 165375,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "horn_C3.flac",
+      "path": "Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav",
+      "git_blob": "69e3187ccc4d4338931d412a9f50978ca576db5c",
+      "sha256": "8fe0c6802e27a63b5adcb250504bc2bcbad93215a2980e39b212f18c9aae39fc",
+      "start_sample": 0,
+      "samples": 165375,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbn_Ds1.flac",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_D#1_v3_1.wav",
+      "git_blob": "f40c52cd3f82d755429815e79e1541554ea5b48d",
+      "sha256": "f288873762d1601e3e61cb0c6a234435440ee91fb40b99ab2556c7a7c55f46b3",
+      "start_sample": 0,
+      "samples": 157878,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbn_F1.flac",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_F1_v3_1.wav",
+      "git_blob": "81a07a374fad649fb6d2589cea8756b0af3fc8f2",
+      "sha256": "b409185234322e5c7e6fd8e63d39bd6cf8f5e4f211744add3380d9a4dc421d31",
+      "start_sample": 0,
+      "samples": 157878,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbn_As1.flac",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v3_1.wav",
+      "git_blob": "52f58161c3944d30fb5598144697650b29224947",
+      "sha256": "857b257d778fd96cdb011d34c3b3ac9c89488da055904e2ef1c58476eee3b03d",
+      "start_sample": 0,
+      "samples": 157878,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbn_D2.flac",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_D2_v3_1.wav",
+      "git_blob": "eef36ce79c6497eacde16aca18edbfbd0418e837",
+      "sha256": "cd3229d8c7252a1d28a2dc0326e26294fb8d9846204374358ada2a150844bd05",
+      "start_sample": 7,
+      "samples": 157878,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbn_F2.flac",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_F2_v3_1.wav",
+      "git_blob": "f6c1025383f62db27083c3cb78d5046d748ada4c",
+      "sha256": "af1af168c4fdd2238afda41d4c0253c36e65697f27e8e4f9c8cd1eb4ebbbfed3",
+      "start_sample": 95,
+      "samples": 157878,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbn_C3.flac",
+      "path": "Brass/Tenor Trombone/sus/tenortbn_sus_C3_v3_1.wav",
+      "git_blob": "a91b32be153b69d65c46f5be1e38310c70353661",
+      "sha256": "2966822a5fc7261cc5d461e689185af55114d6d1bccd3dcd69e5de02b05d9cfa",
+      "start_sample": 184,
+      "samples": 157878,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbnst_As0.flac",
+      "path": "Brass/Tenor Trombone/stac/tenortbn_stac_A#0_v4_rr1.wav",
+      "git_blob": "72c262cae03320cea616854e6e9a7edd87c03445",
+      "sha256": "0b04cf04986f4c8a423f735e4ec5c9d9bab87a2b2f5e879e4fad558c0853021c",
+      "start_sample": 0,
+      "samples": 46365,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbnst_F1.flac",
+      "path": "Brass/Tenor Trombone/stac/tenortbn_stac_F1_v4_rr1.wav",
+      "git_blob": "2a88b80622277b5a4739445a7945cdc7a95123b8",
+      "sha256": "80a917544e3b8ea8a3116afbd9123c94ed5e0e625a80d00fe80b45f9669ad2af",
+      "start_sample": 0,
+      "samples": 57771,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbnst_As1.flac",
+      "path": "Brass/Tenor Trombone/stac/tenortbn_stac_A#1_v4_rr1.wav",
+      "git_blob": "9947fab6818aebb2977c473e964088638b02ff14",
+      "sha256": "38ae73b311927e04e4ea10a6b09b3e53d26cfa7a985ee8e43fb58f065d7eae2b",
+      "start_sample": 0,
+      "samples": 57617,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tbnst_F2.flac",
+      "path": "Brass/Tenor Trombone/stac/tenortbn_stac_F2_v4_rr1.wav",
+      "git_blob": "1ccb564b7564df62ac16af6947e1216489730941",
+      "sha256": "257f5ca72e2e1f061eacd768aa214bbbf75d120ba4273001e5184be3f5f5845a",
+      "start_sample": 0,
+      "samples": 57771,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tuba_As0.flac",
+      "path": "Brass/Tuba/sus/Tuba3_sus_A#0_v3_rr1_Mid.wav",
+      "git_blob": "3157184d97b6811922900c6810cc808889aa5a90",
+      "sha256": "f102e0ca0f60d343f5b01d0edda0547c5950fdc2973a68283433af283f02900c",
+      "start_sample": 459,
+      "samples": 156114,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tuba_F1.flac",
+      "path": "Brass/Tuba/sus/Tuba3_sus_F1_v3_rr1_Mid.wav",
+      "git_blob": "73a0b9f07af11d3e2404a652e0d66c3a7c8aebab",
+      "sha256": "085548145b3454b207632acdcd992f71eaadfff09f05d6a5c71ad016f3d3c53d",
+      "start_sample": 436,
+      "samples": 141838,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "tuba_As1.flac",
+      "path": "Brass/Tuba/sus/Tuba3_sus_A#1_v3_rr1_Mid.wav",
+      "git_blob": "4ad920dc5600f8d5cafa85cc2ac20d000e8603c5",
+      "sha256": "7461001b5cb3ef97367f76b05be8830bf59d11a72cb82ade8195ed274d53d877",
+      "start_sample": 685,
+      "samples": 156114,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "trumpet_C3.flac",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_C3_v3_rr1.wav",
+      "git_blob": "d5490467cf68db010843924b975fd71edfc41273",
+      "sha256": "5ad8f6813496622f1cc17234fbfee6aa0f134490efbabfc5350032c76f2a52ab",
+      "start_sample": 0,
+      "samples": 130095,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "trumpet_G3.flac",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav",
+      "git_blob": "a301819024fe8d1fb8cdf86f9b5d0d8121c8c073",
+      "sha256": "e828ab36e1ecf45bd99b531cd562f1d880499a22b1a5161fc2e76d22db06e3b5",
+      "start_sample": 0,
+      "samples": 130095,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "trumpet_As3.flac",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav",
+      "git_blob": "f6b2753da2ae19e4748a91b0ed412decf3973fda",
+      "sha256": "458b47307f6c02d23f89051b46f4ec667a37e9b78c671c4b6f479f61af92fc64",
+      "start_sample": 0,
+      "samples": 130095,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "trumpet_D4.flac",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_D4_v3_rr1.wav",
+      "git_blob": "815560ece9f2e8d0ad6a33ba24a014345ea59814",
+      "sha256": "36a052a5f91c723f182fc8d6a0b4ccce88d1182251f5383e3c776711c213c2b7",
+      "start_sample": 0,
+      "samples": 130095,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "trumpet_F4.flac",
+      "path": "Brass/Trumpet/sus/Sum_SHTrumpet_sus_F4_v3_rr1.wav",
+      "git_blob": "cb508c5bf2e3c21dc3441194499fc6d0e7344f4b",
+      "sha256": "0cf9ffb44e6d8b2c83d87a470390e7933cd2e5bcd0a49d0cdf9c01d06352a2b7",
+      "start_sample": 0,
+      "samples": 130095,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_large1.flac",
+      "path": "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_1.wav",
+      "git_blob": "8703b5441982fa0a0ded4260e3e054c2be87b012",
+      "sha256": "26894db7bf1de656bbd6b58f34dd8d56fa550318d7d99d9598483b5157b594d5",
+      "start_sample": 600,
+      "samples": 65420,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_large2.flac",
+      "path": "VSCO 1 Percussion/drums/other/ethnic/giant/mallet/EthnicLargeMallet_hit_ff_2.wav",
+      "git_blob": "40a718cf6085d8547d9fdd63ca516bd71f94560f",
+      "sha256": "be3ab770f950cca4c23ac7142743725ebb6a34ac4c3d2aaaeaff498c255a902b",
+      "start_sample": 369,
+      "samples": 68250,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_snare1.flac",
+      "path": "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_f_1.wav",
+      "git_blob": "186c6ea2555b04b944bdb61a8382e49721822172",
+      "sha256": "e8f7e6cc66a8cbdcf877b833032de7cd9dd1fdbdd24c010dfde8656dd5f24f5f",
+      "start_sample": 1294,
+      "samples": 23979,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_snare2.flac",
+      "path": "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_f_2.wav",
+      "git_blob": "fccd3a63b7f4b984457004f9a643353eda97c6c8",
+      "sha256": "0b0519f4f063eb5d329ffae37951cc10388bfb8c9ac15cae433ae36d651a7816",
+      "start_sample": 855,
+      "samples": 32484,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_snare3.flac",
+      "path": "Percussion/Snare2-HitSN_v7_rr1_Sum.wav",
+      "git_blob": "2d1c3921045d4c2d6148a9a16e764e2bfdfc6cd7",
+      "sha256": "4c091a74ca5cfa9ed0004ef6340a2de72349689af7435a4d96b3b3190d100f09",
+      "start_sample": 0,
+      "samples": 61740,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_brake.flac",
+      "path": "Percussion/BrakeDrum1_Hammer_v3_Sum.wav",
+      "git_blob": "4131356c1cf673b71a60db39b5d6c24763f4bf06",
+      "sha256": "759a84facc4bbb5a042d37253bbc6082af8ae952f9899eab8ebfb532cd656b5e",
+      "start_sample": 0,
+      "samples": 74828,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_rim.flac",
+      "path": "VSCO 1 Percussion/drums/snare/drum3_marching/snare3_rimshot_ff_1.wav",
+      "git_blob": "4f868a95428c0d554e0fafa245f8ab05c0a73cf9",
+      "sha256": "6a2a9cdc96e21a2f159520455608e6d82c59f5f1548b896b8e35235df4e6bf68",
+      "start_sample": 387,
+      "samples": 21026,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_bass1.flac",
+      "path": "Percussion/BDrumNewhit_v7_rr1_Sum.wav",
+      "git_blob": "93ebf3571cef69c65ba1acba1d746e5bfa6c7db8",
+      "sha256": "8f44d352e6b7714b789d8e3a35986ade793f6631933b26ef2ea0b7b4c8cfd2bc",
+      "start_sample": 0,
+      "samples": 154350,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_bass2.flac",
+      "path": "VSCO 1 Percussion/drums/bass/bdrum_fff_1.wav",
+      "git_blob": "60f57db445f29e535215fd07e2f264191e7b3322",
+      "sha256": "4a2c0ab146cea7c234a134aadd4cd4a8fb49fc459aff001ed5827f6fdb9be1e6",
+      "start_sample": 3248,
+      "samples": 154350,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_bass3.flac",
+      "path": "VSCO 1 Percussion/drums/bass/bdrum_muted_fff_2.wav",
+      "git_blob": "c4bc6b8b4cd53f3535b64f0d4687aa8c00f581f5",
+      "sha256": "89e8df2d524a742832a60aedb15d990d9343dc3d71366b100ef097a596736a9c",
+      "start_sample": 2910,
+      "samples": 66150,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_susp.flac",
+      "path": "VSCO 1 Percussion/varMetal/Cymbals/susp/susp_hit_softmall_ff.wav",
+      "git_blob": "06a7cdcdfc9a6a565f587f697b413a4d1f826ef2",
+      "sha256": "b32fc22d70dafb8b34914d30a02a7a3b08078f6ee7aeafc8b26d31c42b25a5bc",
+      "start_sample": 4961,
+      "samples": 255780,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_crash.flac",
+      "path": "VSCO 1 Percussion/varMetal/Cymbals/clash/crash_hit_ff_loose.wav",
+      "git_blob": "9c0d334e7fce7288a3f2082266fee037cb360957",
+      "sha256": "a5aa5607b4dc8b989139d928eaaf22a4f234771bc6b57cb84c3df6847fe81ee3",
+      "start_sample": 2385,
+      "samples": 207270,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_roll.flac",
+      "path": "VSCO 1 Percussion/varMetal/Cymbals/susp/susp_hit_softmall_roll2_cresc.wav",
+      "git_blob": "36232dc58de4b92e8399133dc640ada927d4c64b",
+      "sha256": "d86ce637a42f18347062a10a5d0ce6b482e5586cf292f10dafe4be5a82654720",
+      "start_sample": 0,
+      "samples": 352800,
+      "sample_rate": 44100
+    },
+    {
+      "sample": "perc_anvil.flac",
+      "path": "Percussion/Anvil_Hit1_v3_Sum.wav",
+      "git_blob": "6f6d95fad62e97a40970ed0ea278c1dae7b31fe2",
+      "sha256": "ecc3572ba937c9e0ef379e34493cf92761ae13216634c93ed286c24db55993b3",
+      "start_sample": 0,
+      "samples": 92610,
+      "sample_rate": 44100
+    }
+  ]
+}
