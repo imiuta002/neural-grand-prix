@@ -64,6 +64,7 @@ def stage(require_media):
         else:clone(src,to)
     if require_media:
         assert not [p for p in work.rglob('*')if p.is_file()and p.relative_to(work).as_posix()not in names]
+    sp.run(['node',root/'publish/public_files.mjs'],check=True)
     lite=out/'AI-Grand-Prix-3D.html'
     clone(work/'资源/自由机位.html',lite)
     assert lite.stat().st_size>68000000
